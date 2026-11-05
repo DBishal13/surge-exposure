@@ -37,6 +37,13 @@ class Settings(BaseSettings):
 
     nfip_base_url: str = "https://www.fema.gov/api/open/v3/NfipClaims"
 
+    # USGS 3DEP bare-earth elevation, used by data/ponding.py for rainfall
+    # ponding. Requested already projected to local NAD83 UTM (metres).
+    dem_3dep_export_url: str = (
+        "https://elevation.nationalmap.gov/arcgis/rest/services/"
+        "3DEPElevation/ImageServer/exportImage"
+    )
+
 
 
 settings = Settings()

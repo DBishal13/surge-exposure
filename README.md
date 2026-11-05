@@ -107,10 +107,54 @@ engine) installed locally.
   (`maps.water.noaa.gov`), updated hourly.
 - `data/storm_surge.py` — NOAA SLOSH MOM storm-surge raster (cached locally
   once, ~1.6GB), sampled at building centroids.
+- `data/ponding.py` — rainfall ponding (fill-and-spill) on a USGS 3DEP
+  bare-earth DEM, sampled at building footprints as `pond_ft`. Optional,
+  see "Rainfall ponding" below.
+- `data/dem.py` — fetches 3DEP from USGS's ImageServer, already projected
+  to local NAD83 UTM so cells are square metres.
 - `pipeline.py` — overlays the three hazard layers into a 0-1
   `exposure_score` per building (60% storm-surge depth, 40% active flood
   intersection) and an `exposure_category` (none/low/moderate/high/severe).
 - `api/` — FastAPI endpoints (`/exposure` GeoJSON, `/map` Folium HTML).
+
+## Rainfall ponding (new, not yet validated)
+
+The validation study's biggest gap is scope: about 30% of Lee County's Ian
+claims came from inland, rainfall-driven flooding that the surge term
+cannot see. `data/ponding.py` models that hazard directly from LiDAR.
+
+How it works:
+1. **Priority-flood** fills every closed depression to its spill level.
+2. Filled cells form **depressions**; ones shallower than ~3 cm are treated
+   as LiDAR noise.
+3. Other cells drain by **steepest descent**, giving each depression its
+   **catchment**.
+4. Each depression gets `rain x runoff coefficient x catchment area`,
+   stores up to capacity, and **spills the rest downstream** in
+   topological order.
+5. Stored volume sets a **flat water level** in each depression.
+
+Mass balance is exact (rain = stored + left the area) and is tested.
+Preparing 1 km² at 1 m takes about 3 s; each extra storm about 0.01 s.
+
+```bash
+# Standalone: fetch 3DEP for a bbox, run three storms, report one address
+python -m surge_exposure.data.ponding --bbox -80.072,26.700,-80.060,26.710 \
+  --rain-in 3 6 10 --runoff 0.6 --point 26.7053,-80.0660 --out data/ponding/wpb
+
+# In the pipeline: adds pond_ft next to surge_ft
+python -c "from surge_exposure.pipeline import run_exposure_pipeline as r; \
+print(r((-80.072, 26.700, -80.060, 26.710), rain_in=6)[['surge_ft','pond_ft']])"
+```
+
+`pond_ft` does **not** feed `exposure_score` yet. How to weight it should
+come from re-running the NFIP validation, not be hand-picked.
+
+Limitations: nested depressions share one water level; no storm drains,
+infiltration over time, or rainfall timing (the runoff coefficient stands
+in for them); bare earth, so depth is at the ground, not inside a
+building; storm totals are inputs, not Atlas 14 return periods. Tested on
+synthetic terrain; the 3DEP download path has not yet been run end to end.
 
 ## Tests
 ```bash
@@ -192,6 +236,10 @@ API and the filter, now covered by a regression test):
 [paper/paper.md](paper/paper.md) §5.4, §6, §6.1, §7.
 
 ## Next steps
+- Re-run `scripts/validate_exposure_bins.py` for Lee County with surge only,
+  ponding only (`rain_in` set to Ian's local totals), and both. The test:
+  does `pond_ft` pick up the inland ~30% of claims, and does the
+  claim-frequency correlation improve?
 - Give the active-flood term a historical/event-specific data source
   instead of only the live feed, then confirm or extend its coverage to
   rainfall-driven flooding — the validation study found this matters more
