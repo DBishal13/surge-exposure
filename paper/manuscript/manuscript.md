@@ -2,7 +2,7 @@
 title: "How well does a worst-case storm-surge envelope track insured losses? NOAA SLOSH MOM versus Hurricane Ian NFIP claims, USGS high-water marks and the effect of areal unit"
 author: "Bishal Dhungana [affiliation, ORCID, email: to complete]"
 target: "Natural Hazards and Earth System Sciences (research article). Check scope and formatting against the current author guidelines before submission."
-status: "Draft manuscript, 2026-10-02. Technical report with full history: ../paper.md"
+status: "Superseded on 2026-12-04 by nhess/manuscript.tex (the submission version: SI units, journal figures, added citations). Kept for history. Technical report: ../paper.md"
 ---
 
 # Abstract

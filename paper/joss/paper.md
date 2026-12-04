@@ -12,7 +12,7 @@ authors:
     orcid: 0000-0000-0000-0000  # TODO: add ORCID
     affiliation: 1
 affiliations:
-  - name: "TODO: affiliation"
+  - name: "Independent researcher, West Palm Beach, Florida, USA"  # TODO: confirm
     index: 1
 date: 2 October 2026
 bibliography: paper.bib
@@ -104,6 +104,9 @@ hazard-model validation.
 
 # Acknowledgements
 
-TODO. Disclose AI-assistance as required by JOSS policy.
+The author used Claude (Anthropic), a large language model, as an assistant for writing and
+testing code, for searching and checking the literature, and for drafting and editing this paper.
+The author reviewed and verified all code, results and references, and takes full responsibility
+for the software and this paper. <!-- TODO: check this statement against what you actually did -->
 
 # References
