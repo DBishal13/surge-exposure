@@ -1,0 +1,247 @@
+%% NHESS research article. Copernicus LaTeX package (copernicus.cls), manuscript mode.
+%% Build:  latexmk -pdf manuscript.tex   (copernicus.cls/.bst/.cfg must be in this folder)
+
+\documentclass[nhess, manuscript]{copernicus}
+
+\begin{document}
+
+\title{How well does a worst-case storm-surge envelope track insured losses? NOAA SLOSH MOM versus Hurricane Ian flood insurance claims, high-water marks and the effect of areal unit}
+
+% TODO (author): confirm affiliation; add ORCID in the submission system.
+\Author[1]{Bishal}{Dhungana}
+\affil[1]{Independent researcher, West Palm Beach, Florida, USA}
+
+\correspondence{Bishal Dhungana (beesal13dh@gmail.com)}
+
+\runningtitle{Storm-surge envelopes versus insured losses}
+\runningauthor{B. Dhungana}
+
+\received{}
+\pubdiscuss{}
+\revised{}
+\accepted{}
+\published{}
+
+\firstpage{1}
+
+\maketitle
+
+\begin{abstract}
+Modelled storm-surge layers are widely used as building-level exposure proxies, but they are rarely tested in public against the losses real storms cause. We test the National Hurricane Center's SLOSH Maximum of Maximums (MOM) envelopes against Hurricane Ian (2022) in Lee County, Florida, using only public data. MOM depth was sampled at all 366\,764 building footprints and compared with 28\,616 National Flood Insurance Program (NFIP) claims for Ian, normalized by the 134\,046 policies in force at landfall, with severity measured as the damage ratio. Results are reported for census block groups, tracts and a 0.1$^\circ$ grid. Mean Category~1 MOM depth tracked the claim rate at every scale (block groups: $r=0.64$, 95\,\% spatial-bootstrap interval 0.52--0.77; Dutilleul-corrected $p<10^{-9}$) and the damage ratio moderately at block-group and tract scale ($r=0.43$--0.46), but not on the grid. A coarser design using raw claim counts and dollar payouts on the grid reached the opposite conclusion, and doubled the apparent share of claims outside the surge zone (36\,\% versus 18\,\%). Against 239 USGS high-water marks, the Category~1 envelope matched Ian's water best (mean bias $+0.08$\,m), whereas the envelope for Ian's landfall category (Category~4) overpredicted by 4.0\,m and tracked losses less well. An observed depth surface interpolated from the marks predicted losses only marginally better than MOM, so the limit on severity prediction lies in depth itself rather than in the surge map. Because the outcomes are insured losses, the results describe a selected sample of buildings.
+\end{abstract}
+
+\introduction
+
+Public coastal-hazard layers are increasingly used as exposure proxies. Planners, open-source risk tools, researchers and insurers overlay modelled storm-surge depth on building footprints to decide which buildings are exposed. In the United States the most widely used layer is the National Hurricane Center's set of SLOSH Maximum of Maximums (MOM) envelopes, which gives a national inundation envelope for each hurricane category \citep{Jelesnianski1992,NHC2026}. How well such layers track the losses that real storms cause is rarely tested in public. Commercial and federal flood models report validation, but their inputs and code are closed. Published validation of national flood-hazard models has mostly been against maps or other models: \citet{Bates2021}, for example, evaluated a national fluvial, pluvial and coastal model against FEMA 1\,\%-annual-chance maps and local engineering models.
+
+Studies that use NFIP claims as a reference have mostly asked where losses fall relative to the mapped floodplain, finding that a substantial share of losses near Houston fall outside it \citep{Highfield2013,Blessing2017}. Claims have also been used as training labels for continuous flood-hazard models \citep{Mobley2021}. A recent multi-model comparison of catastrophe-model losses against NFIP claims was retracted by its authors in September 2026; among other problems, the authors cited a failure to account for low insurance take-up and the resulting risk-selection bias in the NFIP data \citep{Dusseau2026}. That bias applies to any claims-based validation, including this one, and we return to it in Sect.~\ref{sec:discussion}.
+
+Two further problems make claims-based validation harder than it appears. The first is aggregation. NFIP claims are released with coordinates rounded to 0.1$^\circ$ (about 11\,km), but each record also carries a census block-group code. Statistics computed over areal units can change with the size and placement of the units, the modifiable areal unit problem \citep{Openshaw1984}, so a result obtained at one scale need not hold at another. The second is normalization. A raw claim count measures how many insured buildings a unit contains as much as it measures hazard, and a dollar payout reflects property value as well as damage.
+
+Here we test SLOSH MOM against the insured losses of Hurricane Ian, which made landfall in Lee County, Florida, on 28~September 2022 as a Category~4 hurricane. We ask three questions. (i) Does mean MOM depth track the claim rate and the damage ratio, and how do the answers change between block groups, tracts and a 0.1$^\circ$ grid? (ii) Which of the five MOM categories best matches Ian's observed water and losses? (iii) Is the weaker link to loss severity a limitation of the MOM envelope, or of depth as a predictor? To answer (iii) we build an observed depth surface from USGS high-water marks and repeat the analysis with it. Every input is public and one set of scripts reproduces every number reported here (see Code and data availability).
+
+\section{Study area and data}
+\label{sec:data}
+
+Lee County, Florida (FIPS 12071), includes Fort Myers Beach, Sanibel, Cape Coral and Fort Myers (Fig.~\ref{fig:area}). Hurricane Ian brought extensive coastal surge to the barrier islands and the Caloosahatchee estuary, and heavy rain inland.
+
+\paragraph{Storm-surge envelopes.} NOAA's national MOM product (version~4) provides one high-tide raster for each hurricane category from 1 to 5 \citep{NHC2026}. Each cell holds the maximum surge depth above ground across all hypothetical storms of that category in the SLOSH basin's set of Maximum Envelopes of Water (MEOWs). Depths are stored in 1\,ft (0.30\,m) classes; we use each class midpoint, and zero outside the envelope. No leveed cells occur in Lee County in the Category~1 raster. All depths below are reported in metres.
+
+\paragraph{Buildings.} All 366\,764 building footprints from Overture Maps \citep{Overture2026} that fall within the county's 2020 census block groups were reduced to centroids.
+
+\paragraph{Claims.} OpenFEMA NFIP redacted claims \citep{FEMAOpen} were filtered to Lee County and to FEMA event designation FL0222 (Hurricane Ian), giving 28\,616 claims. Filtering on the event designation, rather than on the date of loss alone, avoids most of the misattribution problems documented for Florida claims by \citet{Shin2022}. Of these claims, 99.7\,\% carry a usable block-group code. The codes mix 2010 and 2020 census vintages; each of the 214 codes found only in 2010 was assigned to the 2020 block group it overlaps most by area. The damage ratio is building damage divided by building property value, capped at 1; it is available for 21\,307 claims, the rest having a missing or zero property value.
+
+\paragraph{Policies.} OpenFEMA NFIP redacted policies \citep{FEMAOpen} in force on 28~September 2022 give 134\,046 policies, 99.96\,\% with a usable block-group code. Each policy was classed as inside or outside the Special Flood Hazard Area (SFHA), defined as rated flood zones beginning with A or V.
+
+\paragraph{High-water marks.} USGS Short-Term Network event 325 \citep{USGSSTN} contains 257 high-water marks in Lee County. Of these, 244 are coastal and of fair quality or better (vertical uncertainty 0.06\,m or less), and 239 of those report a height above ground. Each mark has a surveyed water-surface elevation in NAVD88; 96\,\% are seed lines.
+
+\paragraph{Ground elevation.} We use the USGS 3D Elevation Program 1/3-arc-second (about 10\,m) digital elevation model (DEM), referenced to NAVD88 \citep{USGS3DEP}.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/figure1_study_area.png}
+\caption{Lee County, Florida, by 2020 census block group. (a) Mean Category~1 SLOSH MOM depth over each block group's buildings. (b) Hurricane Ian NFIP claim rate (claims per policy in force at landfall), with the 239 USGS high-water marks used in Sects.~\ref{sec:categories} and \ref{sec:observed}. Circles are placed at block-group centroids and scaled by the number of policies; grey dots mark block groups below the inclusion thresholds (Sect.~\ref{sec:methods}).}
+\label{fig:area}
+\end{figure*}
+
+\section{Methods}
+\label{sec:methods}
+
+\paragraph{Exposure.} For each areal unit, exposure is the mean MOM depth over the unit's buildings. Category~1 is the main analysis. The comparison between categories (Sect.~\ref{sec:categories}) was carried out after the main analysis had been fixed, and all five categories are reported.
+
+\paragraph{Outcomes.} The claim rate is the number of Ian claims divided by the number of policies in force. The mean damage ratio is computed over the claims that have one. The mean payout (building plus contents, in US dollars) is reported only to show what the dollar measure adds. Take-up is approximated as policies divided by building footprints. Because it exceeds 1 where condominium policies outnumber footprints, it is used only to form terciles.
+
+\paragraph{Units.} We use 2020 census block groups, tracts (formed by truncating block-group codes) and a 0.1$^\circ$ grid (formed by rounding coordinates). A unit is included if it has at least 20 policies and 50 buildings; the damage-ratio analysis additionally requires at least five claims with a damage ratio.
+
+\paragraph{Statistics.} We report Pearson's $r$ and Spearman's $\rho$. Confidence intervals (95\,\%) come from a spatial block bootstrap with 2000 replicates that resamples whole 0.1$^\circ$ blocks (0.2$^\circ$ blocks for the grid). Residual clustering is measured with Moran's $I$ of the ordinary least squares (OLS) residuals, using eight-nearest-neighbour weights and 999 permutations. Because spatial autocorrelation inflates the apparent sample size, significance is assessed with the modified $t$ test of \citet{Dutilleul1993}, following \citet{Clifford1989}, which estimates an effective sample size from the correlograms of both variables (13 distance classes up to half the maximum distance). Finally, a spatial error model is fitted by maximum likelihood with the same weights \citep{Rey2007}.
+
+\paragraph{Category comparison.} For each MOM category, depth at each high-water mark is compared with the mark's observed height above ground (bias, root-mean-square error (RMSE) and $r$). Every building is then re-scored with that category and the unit analysis repeated.
+
+\paragraph{Observed depth.} The marks' water-surface elevations are interpolated to each building by inverse-distance weighting with power~2, using the eight nearest marks within 2\,km (5\,km as a sensitivity check). Observed depth is the interpolated water surface minus DEM ground elevation, floored at zero. Its accuracy is checked at the marks by leave-one-out prediction of each mark's height above ground from the remaining marks. The comparison with MOM is restricted to units in which at least 80\,\% of buildings have an observed depth, and uses the same units scored with Category~1 MOM.
+
+\paragraph{Coarse comparison.} To show how much aggregation and normalization matter, we also repeat a design common in quick validations: raw claim counts and mean dollar payouts against mean exposure on the 0.1$^\circ$ grid, using claims from all years or from Ian's date window only. This comparison uses a random sample of up to 500 buildings per cell (Appendix~\ref{app:software}) and an exposure score proportional to Category~1 MOM depth, capped at 6.1\,m (20\,ft).
+
+\section{Results}
+
+\subsection{Frequency and severity across scales}
+\label{sec:scales}
+
+Mean Category~1 MOM depth tracks the claim rate strongly at all three scales (Table~\ref{tab:units}, Fig.~\ref{fig:units}a--c). The damage ratio also rises with depth at block-group and tract scale ($r\approx0.45$), but not on the grid (Fig.~\ref{fig:units}d--f), where a 0.1$^\circ$ cell averages surge-flooded and dry neighbourhoods together. Dollar payouts correlate slightly more strongly with depth than damage ratios do (0.50 versus 0.43 for block groups), consistent with part of the payout signal reflecting property value rather than hazard.
+
+\begin{table*}[t]
+\caption{Correlation of mean Category~1 MOM depth with Hurricane Ian outcomes. Brackets give 95\,\% spatial block-bootstrap intervals; for the damage ratio, the number of units is given in parentheses.}
+\label{tab:units}
+\begin{tabular}{llll}
+\tophline
+ & Block group & Tract & 0.1$^\circ$ grid \\
+\middlehline
+Units used / total & 457 / 578 & 200 / 222 & 34 / 39 \\
+Claim rate, $r$ & 0.64 [0.52, 0.77] & 0.69 [0.54, 0.82] & 0.71 [0.51, 0.90] \\
+Claim rate, $\rho$ & 0.78 [0.73, 0.83] & 0.80 [0.73, 0.85] & 0.83 [0.64, 0.91] \\
+Damage ratio, $r$ (units) & 0.43 [0.23, 0.55] (209) & 0.46 [0.21, 0.62] (105) & 0.12 [$-$0.33, 0.56] (26) \\
+Damage ratio, $\rho$ & 0.43 & 0.45 & 0.16 \\
+Mean payout (USD), $r$ & 0.50 & 0.54 & 0.37 [$-$0.33, 0.77] \\
+Raw claim count, $r$ & 0.66 & 0.64 & 0.24 [$-$0.06, 0.75] \\
+Residual Moran's $I$, claim rate ($p$) & 0.39 (0.001) & 0.28 (0.001) & 0.12 (0.03) \\
+\bottomhline
+\end{tabular}
+\belowtable{}
+\end{table*}
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/figure2_units.png}
+\caption{Mean Category~1 MOM depth against (a--c) the Hurricane Ian claim rate and (d--f) the mean damage ratio, for census block groups, tracts and the 0.1$^\circ$ grid. Lines are OLS fits; panel titles give Pearson's $r$ with its 95\,\% spatial block-bootstrap interval.}
+\label{fig:units}
+\end{figure*}
+
+\subsection{Normalization and scale change the conclusions}
+\label{sec:coarse}
+
+The coarse design gives the opposite picture. With raw counts and payouts on the 0.1$^\circ$ grid and claims from all years (37 cells), mean exposure correlates with claim count at $r=0.35$ and with mean payout at $r=0.49$. Restricting claims to Ian's date window (34 cells) gives $r=0.21$ and $r=0.49$. This design suggests a robust severity signal and a weak, window-sensitive frequency signal.
+
+Census units and rates reverse that reading: frequency is robust at every scale, and severity is the scale-dependent result (Table~\ref{tab:units}). The grid's weak frequency signal came from counting claims rather than rating them: at grid scale, raw counts correlate with depth at $r=0.24$, rates at 0.71.
+
+The apparent share of losses outside the surge zone also depends on the unit. On the grid, 36\,\% of Ian claims fall in cells whose mean MOM depth is below 0.20\,m (equivalent to an exposure score below 0.02 in the coarse design). For block groups the share is 18\,\%, and only 1.4\,\% of claims fall in block groups where no building has any modelled surge. A 0.1$^\circ$ cell that straddles the coast can be labelled ``low exposure'' while containing heavily flooded blocks.
+
+\subsection{Flood zone and take-up}
+
+Nearly all Ian claims (97\,\%) and 81\,\% of policies were rated inside the SFHA. Inside it, MOM depth tracks the block-group claim rate closely ($\rho=0.73$ [0.63, 0.82]); outside it, the relationship is less than half as strong ($\rho=0.32$ [0.17, 0.46]). Median take-up across the analysed block groups is 31\,\% of footprints. By tercile of take-up, the block-group claim-rate correlation is $r=0.81$ (low), 0.78 (middle) and 0.51 (high). High-take-up units are also the most exposed, with a mean depth of 0.55\,m against 0.07\,m in the low tercile, so the effects of take-up and hazard cannot be separated here.
+
+\subsection{Spatially corrected inference}
+
+Spatial autocorrelation reduces the effective sample size to roughly one sixth of the number of units (Table~\ref{tab:spatial}). Both relationships nonetheless remain significant. The spatial error model absorbs the residual clustering and leaves the standardized depth effect as large as or larger than under OLS. The large spatial error coefficient ($\lambda\approx0.7$) indicates that some omitted, spatially structured factor remains.
+
+\begin{table*}[t]
+\caption{Modified $t$ test \citep{Dutilleul1993} and spatial error model for Category~1 MOM depth.}
+\label{tab:spatial}
+\begin{tabular}{lllll}
+\tophline
+ & Block group, & Block group, & Tract, & Tract, \\
+ & claim rate & damage ratio & claim rate & damage ratio \\
+\middlehline
+Units, $n$ & 457 & 209 & 200 & 105 \\
+Effective $n$ & 73 & 52 & 45 & 51 \\
+Modified $t$ test, $p$ & $7\times10^{-10}$ & 0.001 & $2\times10^{-7}$ & $8\times10^{-4}$ \\
+Standardized slope, OLS $\rightarrow$ spatial error & 0.64 $\rightarrow$ 0.73 & 0.43 $\rightarrow$ 0.55 & 0.69 $\rightarrow$ 0.64 & 0.46 $\rightarrow$ 0.48 \\
+Spatial error coefficient, $\lambda$ & 0.74 & 0.76 & 0.67 & 0.64 \\
+\bottomhline
+\end{tabular}
+\belowtable{}
+\end{table*}
+
+\subsection{Which MOM category matches Ian?}
+\label{sec:categories}
+
+The Category~1 envelope fits Ian best (Table~\ref{tab:categories}, Fig.~\ref{fig:categories}). At the marks its mean bias is $+0.08$\,m against an observed mean height of 1.12\,m, and 42\,\% of marks lie within 0.30\,m (1\,ft). Each higher category overpredicts by a further 1.3--4.9\,m and tracks the pattern of observed water less well. Against losses, the damage-ratio correlation falls steadily with category; the claim-rate correlation is similar for Categories~1 and 2 and falls from Category~3 upward.
+
+\begin{table*}[t]
+\caption{SLOSH MOM categories against 239 USGS high-water marks and block-group outcomes. ``Buildings wet'' is the share of the county's buildings with non-zero MOM depth. Brackets give 95\,\% spatial block-bootstrap intervals.}
+\label{tab:categories}
+\begin{tabular}{llllllll}
+\tophline
+Category & Bias (m) & RMSE (m) & $r$ at marks & Marks within 0.30\,m & Buildings wet & Claim rate, $r$ & Damage ratio, $r$ \\
+\middlehline
+1 & $+0.08$ & 0.63 & 0.61 & 42\,\% & 23\,\% & 0.64 [0.52, 0.77] & 0.43 [0.23, 0.55] \\
+2 & $+1.27$ & 1.48 & 0.49 & 8\,\% & 43\,\% & 0.67 [0.57, 0.76] & 0.35 [0.12, 0.54] \\
+3 & $+2.35$ & 2.50 & 0.42 & 0\,\% & 62\,\% & 0.61 [0.52, 0.70] & 0.31 [0.07, 0.52] \\
+4 (Ian) & $+4.00$ & 4.13 & 0.24 & 0\,\% & 80\,\% & 0.53 [0.45, 0.62] & 0.27 [0.06, 0.49] \\
+5 & $+4.87$ & 5.01 & $-$0.02 & 0\,\% & 88\,\% & 0.47 [0.39, 0.56] & 0.14 [$-$0.03, 0.37] \\
+\bottomhline
+\end{tabular}
+\belowtable{}
+\end{table*}
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/figure3_categories.png}
+\caption{(a) MOM depth at the 239 USGS high-water marks against each mark's observed height above ground, for Category~1 and Category~4 (Ian's landfall category). (b) Block-group correlation of mean MOM depth with the claim rate ($n=457$) and the damage ratio ($n=209$) for each category, with 95\,\% spatial block-bootstrap intervals.}
+\label{fig:categories}
+\end{figure*}
+
+\subsection{Observed depth: a limit of MOM, or of depth itself?}
+\label{sec:observed}
+
+The observed depth surface is more accurate than MOM at the marks. Leave-one-out prediction gives a bias of $+0.18$\,m, an RMSE of 0.47\,m and $r=0.85$, against $+0.08$\,m, 0.63\,m and 0.61 for Category~1 MOM at the same 237 marks (two isolated marks, each more than 7\,km from any other mark, cannot be predicted at either radius). Most of the positive bias reflects the DEM, which lies on average 0.18\,m below the surveyed ground at the marks (RMSE 0.47\,m); a constant offset of this kind does not affect correlations.
+
+Against losses, however, the two depths perform almost identically (Table~\ref{tab:observed}). Observed depth predicts both outcomes only marginally better than MOM, well within the sampling uncertainty (for example, the bootstrap interval for the observed-depth damage-ratio correlation for block groups is [0.11, 0.63]). Averaged over a block group, the two depths are almost the same variable ($r=0.95$). With a 5\,km search radius (254 block groups) the claim-rate correlations are 0.60 (observed) and 0.58 (MOM), and the damage-ratio correlations 0.41 and 0.37.
+
+\begin{table}[t]
+\caption{Observed versus Category~1 MOM depth on the same well-covered units (within 2\,km of a high-water mark).}
+\label{tab:observed}
+\begin{tabular}{lll}
+\tophline
+ & Block groups & Tracts \\
+\middlehline
+Units (claim rate / damage ratio) & 111 / 89 & 44 / 40 \\
+Claim rate, $r$ (observed / MOM) & 0.56 / 0.53 & 0.56 / 0.54 \\
+Damage ratio, $r$ (observed / MOM) & 0.43 / 0.39 & 0.49 / 0.48 \\
+$r$ between unit-mean depths & 0.95 & 0.97 \\
+\bottomhline
+\end{tabular}
+\belowtable{}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Where versus how badly.} Category~1 MOM depth is a good proxy for where insured buildings flooded in Ian, and a moderate one for how badly. The moderate severity result is not mainly a failure of the envelope: Ian's observed water, interpolated from high-water marks, does barely better, and explains about a fifth of the variation in block-group damage ratio. At block-group scale, the errors of a reasonable envelope largely average out. What is missing is building-level information such as first-floor elevation, construction type and age, wave action and debris, and the duration of flooding. This agrees with \citet{Wing2020}, who found that depth alone is a poor predictor of NFIP loss magnitude, and with FEMA's own analysis of Ian claims for single-family houses in Lee County, which compared losses by construction era and elevation \citep{FEMA2023}. The NFIP claims records include the difference between a building's elevation and the base flood elevation, which is a natural next covariate.
+
+\paragraph{Do not match the envelope to the storm's category.} The obvious way to use MOM for a real storm is to choose the raster for its category. For Ian, that is the second-worst of five choices. A MOM is the cell-by-cell worst case over hundreds of storm tracks, headings, forward speeds and landfall points. It answers ``how bad could it get here'' for a category, not ``how bad did it get'' for one storm of that category. The Category~4 envelope is wet at 80\,\% of Lee County's buildings, and so erases most of the contrast between flooded and dry neighbourhoods that the claims respond to. One storm cannot establish whether a lower category fits better in general, but where high-water marks exist they offer a cheap check of the choice.
+
+\paragraph{Report several units, and use rates.} The coarse design (counts and payouts on a 0.1$^\circ$ grid) reached the opposite conclusion to the census-unit analysis, and roughly doubled the apparent share of losses outside the surge zone. Neither scale is the ``true'' one, but a validation reported at a single coarse unit with unnormalized outcomes can mislead about both the size and the shape of a hazard layer's skill. The NFIP data already permit census units, so including them costs little.
+
+\paragraph{Selection.} Normalizing by policies in force corrects for how many buildings are insured, not for which ones; this is the bias behind the retraction discussed in Sect.~1. Inside the SFHA, federally backed mortgages require flood insurance, so policyholders there approximate the set of mortgaged buildings. Outside it, take-up is voluntary and low, and the surge--claim relationship is weak. Our results therefore describe insured losses. Conclusions about all buildings would need a comparison with all damage, for example FEMA Individual Assistance inspections.
+
+\paragraph{Limitations.} The results are for areal units, not buildings, and come from one county and one storm; the category result in particular needs replication on other events with dense high-water-mark surveys. The high-water marks are coastal, so the observed-depth analysis covers 23\,\% of buildings (51\,\% with a 5\,km radius). Inverse-distance interpolation ignores barriers such as causeways and seawalls, and marks survive least where destruction was greatest, which may understate peak water. Take-up is only approximate, and about a quarter of claims lack a property value and drop out of the damage-ratio analysis. Finally, the claims' own water-depth fields were not used, because their units are ambiguous in FEMA's data dictionary.
+
+\conclusions
+
+In Lee County, the Category~1 high-tide SLOSH MOM envelope tracked Hurricane Ian's insured losses: strongly for where claims occurred (block-group $r=0.64$), moderately and only at fine scale for how severe they were ($r=0.43$), and it matched observed high-water marks to within 0.08\,m on average. The envelope for Ian's own category was 4.0\,m too deep and tracked losses less well. Replacing the envelope with observed depth barely improved loss prediction, so better building information, rather than a better surge map, is what severity prediction needs. Finally, the answer depends on method: normalizing claims by policies and moving from a 0.1$^\circ$ grid to census units reversed which result looked robust. Claims-based validations of hazard layers should therefore report several areal units, use rates rather than counts, and state that they describe insured losses.
+
+\appendix
+
+\section{Software and reproducibility}
+\label{app:software}
+
+The analysis runs on SurgeExposure \citep{SurgeExposure}, an open Python pipeline that joins Overture building footprints, the SLOSH MOM rasters and OpenFEMA claims and policies. Four errors were found while preparing this study. Each changed the results, and each is a hazard for similar work, so they are recorded here.
+
+\begin{enumerate}
+\item \emph{Unordered sampling.} The first grid validation read the first $N$ buildings returned by a scan of partitioned GeoParquet. That sample was spatially clustered, covering only 5 of 37 cells, all on one coastal strip. Sampling is now random with a fixed seed and is tested for spatial spread.
+\item \emph{Time zones.} Comparing time-zone-naive date bounds with time-zone-aware loss dates raised an error. All dates are now normalized to UTC.
+\item \emph{County code.} The OpenFEMA API filters on the five-digit FIPS county code; the three-digit code silently returned zero claims. The scripts now refuse an empty result.
+\item \emph{MOM category.} NOAA's national archive contains five rasters, and the original download step took the first one, which a checksum comparison confirms is Category~1. The category is now an explicit, tested setting.
+\end{enumerate}
+
+\codedataavailability{All inputs are public: NOAA NHC National Storm Surge Risk Maps version~4 \citep{NHC2026}; Overture Maps buildings \citep{Overture2026}; OpenFEMA NFIP redacted claims and policies \citep{FEMAOpen}; U.S. Census Bureau TIGER/Line 2010 and 2020 block groups; USGS Short-Term Network high-water marks for event 325 \citep{USGSSTN}; and the USGS 3DEP DEM \citep{USGS3DEP}. Code, per-unit tables and figures are available at \url{https://github.com/DBishal13/surge-exposure} and archived at Zenodo \citep{SurgeExposure} [DOI to be added]. The analysis scripts are \texttt{validate\_units.py}, \texttt{spatial\_models.py}, \texttt{validate\_categories.py}, \texttt{validate\_observed\_depth.py} and \texttt{validate\_exposure\_bins.py} (the coarse comparison); the figures are produced by \texttt{plot\_journal\_figures.py}.}
+
+\authorcontribution{BD conceived the study, wrote the software, carried out the analysis and wrote the manuscript.}
+
+\competinginterests{The author declares that he has no conflict of interest.}
+
+% TODO (author): check this statement against what you actually did and edit it so it is accurate.
+\begin{acknowledgements}
+During this work the author used Claude (Anthropic), a large language model, as an assistant for writing and testing analysis code, for searching and checking the literature, and for drafting and editing the manuscript text. The author reviewed and verified all code, results and references, and takes full responsibility for the content of this article.
+\end{acknowledgements}
+
+\bibliographystyle{copernicus}
+\bibliography{references}
+
+\end{document}

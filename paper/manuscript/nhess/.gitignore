@@ -1,0 +1,12 @@
+copernicus.cls
+copernicus.cfg
+copernicus.bst
+figures
+*.aux
+*.log
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+build.log
