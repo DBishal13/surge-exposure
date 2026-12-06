@@ -1,0 +1,27 @@
+{
+ "material_loss": 0.05,
+ "min_policies": 20,
+ "units": {
+  "block_group": {
+   "n_units": 458,
+   "policies": 133154.0,
+   "material_loss_units": 124,
+   "pearson_depth_loss": 0.6100937879280309,
+   "spearman_depth_loss": 0.8311657695623434
+  },
+  "tract": {
+   "n_units": 200,
+   "policies": 133782.0,
+   "material_loss_units": 58,
+   "pearson_depth_loss": 0.6499885971311686,
+   "spearman_depth_loss": 0.8358458330863742
+  },
+  "grid": {
+   "n_units": 34,
+   "policies": 134033.0,
+   "material_loss_units": 14,
+   "pearson_depth_loss": 0.6062934207337433,
+   "spearman_depth_loss": 0.7224555073733788
+  }
+ }
+}
