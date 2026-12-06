@@ -16,8 +16,10 @@ That is all exposure_score reduces to for a historical event (paper §6).
 
     python scripts/validate_units.py            # uses cached inputs if present
     python scripts/validate_units.py --refresh  # re-download claims/policies/buildings
+    python scripts/validate_units.py --event helene   # Helene in Pinellas (basis-risk study)
 
-Outputs: paper/data/units/{block_group,tract,grid}.csv and results.json.
+Outputs: paper/data/units/{block_group,tract,grid}.csv and results.json
+(paper/data/units_helene/ for --event helene).
 Cached inputs: data/cache/ (git-ignored).
 """
 
@@ -35,14 +37,87 @@ from scipy.spatial import cKDTree
 
 from surge_exposure.data import nfip, overture, storm_surge
 
-COUNTY_FIPS = "12071"  # Lee County, FL
-COUNTY_BBOX = (-82.4, 26.2, -81.5, 26.9)  # same bound validate_exposure_bins.py uses
-LANDFALL = "2022-09-28"
-IAN_EDN = "FL0222"  # NFIP event designation number for Hurricane Ian in Florida
+# One entry per event. Ian is the published analysis (paper sections 5-6); its
+# settings, cache names and output folder are unchanged. Other events feed the
+# basis-risk study (research-hub papers/surge-basis-risk, H5 transfer test).
+EVENTS = {
+    "ian": {
+        "county_fips": "12071",  # Lee County, FL
+        "bbox": (-82.4, 26.2, -81.5, 26.9),  # same bound validate_exposure_bins.py uses
+        "landfall": "2022-09-28",
+        "edn": "FL0222",  # NFIP event designation number for Hurricane Ian in Florida
+        "cache_prefix": "lee",
+        "out": "paper/data/units",
+    },
+    "helene": {
+        "county_fips": "12103",  # Pinellas County, FL
+        "bbox": (-82.90, 27.55, -82.50, 28.20),
+        "landfall": "2024-09-26",  # Big Bend landfall; surge reached Pinellas on the 26th
+        "edn": None,  # looked up from the claims on first run (see detect_edn)
+        "cache_prefix": "pinellas_helene",
+        "out": "paper/data/units_helene",
+    },
+}
+EVENT = EVENTS["ian"]
+COUNTY_FIPS = EVENT["county_fips"]
+COUNTY_BBOX = EVENT["bbox"]
+LANDFALL = EVENT["landfall"]
+IAN_EDN = EVENT["edn"]
 TIGER_2020_BG = Path("data/raw/tiger/tl_2020_12_bg.zip")
-TIGER_2010_BG = Path("data/raw/tiger/tl_2010_12071_bg10.zip")
+TIGER_URLS = {
+    "2020": "https://www2.census.gov/geo/tiger/TIGER2020/BG/tl_2020_12_bg.zip",
+    "2010": "https://www2.census.gov/geo/tiger/TIGER2010/BG/2010/tl_2010_{county}_bg10.zip",
+}
 CACHE = Path("data/cache")
-OUT = Path("paper/data/units")
+OUT = Path(EVENT["out"])
+
+
+def use_event(name: str) -> None:
+    """Point the module-level settings at one event from EVENTS."""
+    global EVENT, COUNTY_FIPS, COUNTY_BBOX, LANDFALL, IAN_EDN, OUT
+    EVENT = EVENTS[name]
+    COUNTY_FIPS, COUNTY_BBOX, LANDFALL = EVENT["county_fips"], EVENT["bbox"], EVENT["landfall"]
+    IAN_EDN = EVENT["edn"]
+    OUT = Path(EVENT["out"])
+
+
+def tiger_2010_bg() -> Path:
+    return Path(f"data/raw/tiger/tl_2010_{COUNTY_FIPS}_bg10.zip")
+
+
+def ensure_tiger() -> None:
+    """Download the TIGER block-group files if they are not cached yet."""
+    import httpx
+
+    for path, url in ((TIGER_2020_BG, TIGER_URLS["2020"]),
+                      (tiger_2010_bg(), TIGER_URLS["2010"].format(county=COUNTY_FIPS))):
+        if path.exists():
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        resp = httpx.get(url, timeout=300, follow_redirects=True)
+        resp.raise_for_status()
+        path.write_bytes(resp.content)
+
+
+def detect_edn(window_days: tuple[int, int] = (-2, 5)) -> str:
+    """Most common NFIP event designation number among the county's claims with a
+    loss date near landfall. Prints the runner-up codes so a wrong pick is visible."""
+    landfall = pd.Timestamp(LANDFALL)
+    start = (landfall + pd.Timedelta(days=window_days[0])).strftime("%Y-%m-%dT00:00:00.000Z")
+    end = (landfall + pd.Timedelta(days=window_days[1])).strftime("%Y-%m-%dT00:00:00.000Z")
+    sample = nfip.get_claims("FL", [COUNTY_FIPS], limit=5000,
+                             fields=["state", "countyCode", "latitude", "longitude",
+                                     "dateOfLoss", "floodEvent", "eventDesignationNumber"],
+                             extra_filter=f"dateOfLoss ge '{start}' and dateOfLoss le '{end}'")
+    counts = sample["eventDesignationNumber"].value_counts()
+    if counts.empty:
+        raise RuntimeError(f"No claims near {LANDFALL} in county {COUNTY_FIPS}; cannot find the event code")
+    names = sample.groupby("eventDesignationNumber")["floodEvent"].first()
+    print("event designation numbers near landfall:")
+    for code, n in counts.head(5).items():
+        print(f"  {code}  {n:>6} claims  {names.get(code)}")
+    return str(counts.index[0])
+
 
 # Units with too few insured buildings give noisy rates; keep them out of the correlations.
 MIN_POLICIES = 20
@@ -59,7 +134,7 @@ def load_block_groups() -> tuple[gpd.GeoDataFrame, dict[str, str]]:
     2020 block group they overlap most. Some NFIP records still carry 2010 codes."""
     bg20 = gpd.read_file(TIGER_2020_BG)
     bg20 = bg20[bg20["COUNTYFP"] == COUNTY_FIPS[2:]][["GEOID", "geometry"]].to_crs("EPSG:4326")
-    bg10 = gpd.read_file(TIGER_2010_BG)[["GEOID10", "geometry"]].to_crs("EPSG:4326")
+    bg10 = gpd.read_file(tiger_2010_bg())[["GEOID10", "geometry"]].to_crs("EPSG:4326")
 
     only10 = bg10[~bg10["GEOID10"].isin(set(bg20["GEOID"]))]
     utm = bg20.estimate_utm_crs()
@@ -75,21 +150,21 @@ def to_2020(codes: pd.Series, crosswalk: dict[str, str], valid: set[str]) -> pd.
 
 
 def load_claims(refresh: bool) -> pd.DataFrame:
-    path = CACHE / "lee_claims_units.parquet"
+    path = CACHE / f"{EVENT['cache_prefix']}_claims_units.parquet"
     if path.exists() and not refresh:
         return pd.read_parquet(path)
     # OpenFEMA's countyCode is the full 5-digit FIPS code; filter to Ian server-side.
     claims = nfip.get_claims("FL", [COUNTY_FIPS], fields=nfip.UNIT_CLAIM_FIELDS,
                              extra_filter=f"eventDesignationNumber eq '{IAN_EDN}'")
     if claims.empty:
-        raise RuntimeError("OpenFEMA returned no Ian claims for Lee County; check the filter")
+        raise RuntimeError(f"OpenFEMA returned no {IAN_EDN} claims for county {COUNTY_FIPS}; check the filter")
     CACHE.mkdir(parents=True, exist_ok=True)
     claims.to_parquet(path)
     return claims
 
 
 def load_policies(refresh: bool) -> pd.DataFrame:
-    path = CACHE / f"lee_policies_{LANDFALL}.parquet"
+    path = CACHE / f"{EVENT['cache_prefix']}_policies_{LANDFALL}.parquet"
     if path.exists() and not refresh:
         return pd.read_parquet(path)
     policies = nfip.get_policies_in_force(COUNTY_FIPS, LANDFALL)
@@ -100,7 +175,7 @@ def load_policies(refresh: bool) -> pd.DataFrame:
 
 def load_buildings(refresh: bool) -> gpd.GeoDataFrame:
     """Every Overture building in the county bbox, as centroid points with surge depth."""
-    path = CACHE / "lee_buildings_surge.parquet"
+    path = CACHE / f"{EVENT['cache_prefix']}_buildings_surge.parquet"
     if path.exists() and not refresh:
         return gpd.read_parquet(path)
     footprints = overture.get_buildings(COUNTY_BBOX)  # no limit: every building
@@ -212,6 +287,11 @@ def prepare(refresh: bool = False):
     """Load and join every input: buildings (with surge depth and census units),
     Ian claims and policies in force, all keyed by block group, tract and grid.
     Returns (buildings, claims, policies, coverage)."""
+    global IAN_EDN
+    ensure_tiger()
+    if IAN_EDN is None:
+        IAN_EDN = detect_edn()
+        print(f"using event designation number {IAN_EDN}")
     bg20, crosswalk = load_block_groups()
     valid = set(bg20["GEOID"])
 
@@ -234,6 +314,9 @@ def prepare(refresh: bool = False):
     policies["block_group"] = to_2020(policies["censusBlockGroupFips"], crosswalk, valid)
 
     coverage = {
+        "event_designation_number": IAN_EDN,
+        "county_fips": COUNTY_FIPS,
+        "landfall": LANDFALL,
         "claims_fetched": int(n_all),
         "claims_ian": int(len(claims)),
         "claims_ian_with_block_group": int(claims["block_group"].notna().sum()),
@@ -268,7 +351,10 @@ def unit_table(buildings, claims, policies, unit: str) -> pd.DataFrame:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--refresh", action="store_true", help="re-download cached inputs")
+    ap.add_argument("--event", choices=sorted(EVENTS), default="ian",
+                    help="which storm and county to run (default: ian, the published analysis)")
     args = ap.parse_args()
+    use_event(args.event)
 
     buildings, claims, policies, coverage = prepare(args.refresh)
     results = {"coverage": coverage, "units": {}}

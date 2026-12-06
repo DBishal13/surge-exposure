@@ -1,27 +1,114 @@
 {
+ "alpha": 0.5,
  "material_loss": 0.05,
  "min_policies": 20,
- "units": {
-  "block_group": {
-   "n_units": 458,
-   "policies": 133154.0,
-   "material_loss_units": 124,
-   "pearson_depth_loss": 0.6100937879280309,
-   "spearman_depth_loss": 0.8311657695623434
-  },
-  "tract": {
-   "n_units": 200,
-   "policies": 133782.0,
-   "material_loss_units": 58,
-   "pearson_depth_loss": 0.6499885971311686,
-   "spearman_depth_loss": 0.8358458330863742
-  },
-  "grid": {
-   "n_units": 34,
-   "policies": 134033.0,
-   "material_loss_units": 14,
-   "pearson_depth_loss": 0.6062934207337433,
-   "spearman_depth_loss": 0.7224555073733788
+ "events": {
+  "ian": {
+   "block_group": {
+    "n_units": 458,
+    "policies": 133154.0,
+    "material_loss_units": 124,
+    "spearman_depth_loss": 0.8311657695623434,
+    "pearson_depth_loss": 0.6100937879280308,
+    "fitted_on_all_units": {
+     "step": {
+      "threshold_ft": 0.5,
+      "payout": 0.11900064066358398
+     },
+     "linear": {
+      "intercept": 0.02614453233099042,
+      "slope_per_ft": 0.028364375822173733
+     },
+     "binned": {
+      "bands_ft": [
+       "0.0",
+       "0.25",
+       "0.5",
+       "1",
+       "2",
+       "3",
+       "5",
+       "inf"
+      ],
+      "payouts": [
+       0.004300294444999987,
+       0.033486534174037824,
+       0.06666291737984538,
+       0.1278063001526209,
+       0.1278063001526209,
+       0.1451109926215044,
+       0.16932510535416914
+      ]
+     }
+    },
+    "cross_validated_basis_risk": {
+     "no_payout": 0.008187600619420416,
+     "step": 0.004784452394125931,
+     "linear": 0.004425890648318083,
+     "binned": 0.005850835012231734,
+     "linear_minus_step_ci95": [
+      -0.001925420534741259,
+      0.0014428364927747354
+     ],
+     "binned_minus_step_ci95": [
+      -0.00045429065741295864,
+      0.003551126337380343
+     ]
+    }
+   },
+   "tract": {
+    "n_units": 200,
+    "policies": 133782.0,
+    "material_loss_units": 58,
+    "spearman_depth_loss": 0.8358458330863742,
+    "pearson_depth_loss": 0.6499885971311679,
+    "fitted_on_all_units": {
+     "step": {
+      "threshold_ft": 0.5,
+      "payout": 0.11321556855281267
+     },
+     "linear": {
+      "intercept": 0.028677298758968902,
+      "slope_per_ft": 0.027230535152392543
+     },
+     "binned": {
+      "bands_ft": [
+       "0.0",
+       "0.25",
+       "0.5",
+       "1",
+       "2",
+       "3",
+       "5",
+       "inf"
+      ],
+      "payouts": [
+       0.008443939543549026,
+       0.04909542104151966,
+       0.07089882401602669,
+       0.12278840382899832,
+       0.12278840382899832,
+       0.16506439520269686,
+       0.16506439520269686
+      ]
+     }
+    },
+    "cross_validated_basis_risk": {
+     "no_payout": 0.007003588413040467,
+     "step": 0.003966842917898193,
+     "linear": 0.0036504878622311667,
+     "binned": 0.005200149534589318,
+     "linear_minus_step_ci95": [
+      -0.002164863295635623,
+      0.002007452783022
+     ],
+     "binned_minus_step_ci95": [
+      -0.0005647710647100617,
+      0.0033389881428727403
+     ]
+    }
+   }
   }
- }
+ },
+ "transfer": {}
 }
