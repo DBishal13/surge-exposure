@@ -45,3 +45,17 @@ def test_binned_is_monotone():
                       "policies": 30.0})
     params, _ = br.fit_binned(d, 0.5)
     assert all(np.diff(params["payouts"]) >= 0)
+
+
+def test_ramp_pays_nothing_below_threshold():
+    depth = np.repeat([0.0, 0.5, 1.0, 2.0, 3.0, 4.0], 10)
+    d = pd.DataFrame({"depth": depth, "loss": 0.05 * np.clip(depth - 1, 0, None), "policies": 40.0})
+    params, predict = br.fit_ramp(d, 0.5)
+    assert params["threshold_ft"] == 1 and np.isclose(params["slope_per_ft"], 0.05)
+    assert np.all(predict(d)[depth <= 1] == 0)
+
+
+def test_binned_pays_nothing_in_the_lowest_band():
+    d = pd.DataFrame({"depth": [0.0] * 20 + [2.0] * 20, "loss": [0.02] * 20 + [0.2] * 20, "policies": 30.0})
+    params, predict = br.fit_binned(d, 0.5)
+    assert params["payouts"][0] == 0 and np.all(predict(d)[:20] == 0)

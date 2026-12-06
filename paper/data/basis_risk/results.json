@@ -10,14 +10,112 @@
     "material_loss_units": 124,
     "spearman_depth_loss": 0.8311657695623434,
     "pearson_depth_loss": 0.6100937879280308,
+    "step_curve": [
+     {
+      "threshold_ft": 0.0,
+      "units_triggered": 458,
+      "policies_triggered": 133154.0,
+      "false_trigger_share": 0.647213001487,
+      "missed_loss_share": 0.0,
+      "missed_material_units": 0.0
+     },
+     {
+      "threshold_ft": 0.25,
+      "units_triggered": 186,
+      "policies_triggered": 87773.0,
+      "false_trigger_share": 0.4709648753033393,
+      "missed_loss_share": 0.020412847215120548,
+      "missed_material_units": 0.04838709677419355
+     },
+     {
+      "threshold_ft": 0.5,
+      "units_triggered": 159,
+      "policies_triggered": 75144.0,
+      "false_trigger_share": 0.4181172149473012,
+      "missed_loss_share": 0.06464830176258186,
+      "missed_material_units": 0.11290322580645161
+     },
+     {
+      "threshold_ft": 0.75,
+      "units_triggered": 139,
+      "policies_triggered": 66849.0,
+      "false_trigger_share": 0.3855704647788299,
+      "missed_loss_share": 0.12990215580085313,
+      "missed_material_units": 0.1935483870967742
+     },
+     {
+      "threshold_ft": 1.0,
+      "units_triggered": 123,
+      "policies_triggered": 58431.0,
+      "false_trigger_share": 0.3398709589087984,
+      "missed_loss_share": 0.1811869722680304,
+      "missed_material_units": 0.24193548387096775
+     },
+     {
+      "threshold_ft": 1.5,
+      "units_triggered": 98,
+      "policies_triggered": 49837.0,
+      "false_trigger_share": 0.2986335453578666,
+      "missed_loss_share": 0.27931127635338426,
+      "missed_material_units": 0.3709677419354839
+     },
+     {
+      "threshold_ft": 2.0,
+      "units_triggered": 77,
+      "policies_triggered": 42874.0,
+      "false_trigger_share": 0.3312030601296823,
+      "missed_loss_share": 0.3891611637721458,
+      "missed_material_units": 0.5241935483870968
+     },
+     {
+      "threshold_ft": 2.5,
+      "units_triggered": 56,
+      "policies_triggered": 32901.0,
+      "false_trigger_share": 0.26488556578827394,
+      "missed_loss_share": 0.5045195732449499,
+      "missed_material_units": 0.6370967741935484
+     },
+     {
+      "threshold_ft": 3.0,
+      "units_triggered": 46,
+      "policies_triggered": 28652.0,
+      "false_trigger_share": 0.22602261622225325,
+      "missed_loss_share": 0.5341444833735435,
+      "missed_material_units": 0.6774193548387096
+     },
+     {
+      "threshold_ft": 4.0,
+      "units_triggered": 32,
+      "policies_triggered": 18942.0,
+      "false_trigger_share": 0.2736775419702249,
+      "missed_loss_share": 0.6719164805442915,
+      "missed_material_units": 0.782258064516129
+     },
+     {
+      "threshold_ft": 5.0,
+      "units_triggered": 22,
+      "policies_triggered": 12223.0,
+      "false_trigger_share": 0.42411846518857893,
+      "missed_loss_share": 0.7835136608169072,
+      "missed_material_units": 0.8629032258064516
+     },
+     {
+      "threshold_ft": 6.0,
+      "units_triggered": 14,
+      "policies_triggered": 7693.0,
+      "false_trigger_share": 0.32614064734173925,
+      "missed_loss_share": 0.8494432750756475,
+      "missed_material_units": 0.9112903225806451
+     }
+    ],
     "fitted_on_all_units": {
      "step": {
       "threshold_ft": 0.5,
       "payout": 0.11900064066358398
      },
-     "linear": {
-      "intercept": 0.02614453233099042,
-      "slope_per_ft": 0.028364375822173733
+     "ramp": {
+      "threshold_ft": 0.0,
+      "slope_per_ft": 0.03506251977305091
      },
      "binned": {
       "bands_ft": [
@@ -31,7 +129,7 @@
        "inf"
       ],
       "payouts": [
-       0.004300294444999987,
+       0.0,
        0.033486534174037824,
        0.06666291737984538,
        0.1278063001526209,
@@ -44,16 +142,75 @@
     "cross_validated_basis_risk": {
      "no_payout": 0.008187600619420416,
      "step": 0.004784452394125931,
-     "linear": 0.004425890648318083,
-     "binned": 0.005850835012231734,
-     "linear_minus_step_ci95": [
-      -0.001925420534741259,
-      0.0014428364927747354
+     "ramp": 0.004572748251607886,
+     "binned": 0.005852618716190296,
+     "ramp_minus_step_ci95": [
+      -0.0020915405097859073,
+      0.0018813825860326298
      ],
      "binned_minus_step_ci95": [
-      -0.00045429065741295864,
-      0.003551126337380343
+      -0.00045235643294548215,
+      0.0035518114969719686
      ]
+    },
+    "where_ramp_payout": {
+     "sfha": {
+      "mostly_sfha": {
+       "units": 297,
+       "policies": 115256.0,
+       "mean_loss": 0.0827587825827501,
+       "basis_risk": 0.005281678173286009,
+       "under_payment_part": 0.003737097173283678,
+       "over_payment_part": 0.0015445810000023316,
+       "payout_to_loss": 0.8305670849220695
+      },
+      "mostly_non_sfha": {
+       "units": 161,
+       "policies": 17898.0,
+       "mean_loss": 0.0012175102782086434,
+       "basis_risk": 7.521575279034845e-06,
+       "under_payment_part": 7.475019098091177e-06,
+       "over_payment_part": 4.655618094366727e-08,
+       "payout_to_loss": 0.21455310469964514
+      },
+      "non_minus_sfha_payout_to_loss_ci95": [
+       -1.036566662995566,
+       -0.25832593207610927
+      ]
+     },
+     "take_up": {
+      "low": {
+       "units": 153,
+       "policies": 9649.0,
+       "mean_loss": 0.0355040838157895,
+       "basis_risk": 0.004888356915741065,
+       "under_payment_part": 0.0048810062739539604,
+       "over_payment_part": 7.350641787104354e-06,
+       "payout_to_loss": 0.17387009704518833
+      },
+      "mid": {
+       "units": 152,
+       "policies": 32031.0,
+       "mean_loss": 0.07476978648056132,
+       "basis_risk": 0.006142569445483947,
+       "under_payment_part": 0.006055667738849053,
+       "over_payment_part": 8.690170663489285e-05,
+       "payout_to_loss": 0.3531056845274382
+      },
+      "high": {
+       "units": 153,
+       "policies": 91474.0,
+       "mean_loss": 0.0745863011218424,
+       "basis_risk": 0.003989760182197288,
+       "under_payment_part": 0.0020748052650517686,
+       "over_payment_part": 0.0019149549171455199,
+       "payout_to_loss": 1.0291749962010812
+      }
+     },
+     "residual_morans_i": {
+      "I": 0.3451331588275779,
+      "p_perm": 0.001
+     }
     }
    },
    "tract": {
@@ -62,14 +219,112 @@
     "material_loss_units": 58,
     "spearman_depth_loss": 0.8358458330863742,
     "pearson_depth_loss": 0.6499885971311679,
+    "step_curve": [
+     {
+      "threshold_ft": 0.0,
+      "units_triggered": 200,
+      "policies_triggered": 133782.0,
+      "false_trigger_share": 0.6036761298231451,
+      "missed_loss_share": 0.0,
+      "missed_material_units": 0.0
+     },
+     {
+      "threshold_ft": 0.25,
+      "units_triggered": 80,
+      "policies_triggered": 88219.0,
+      "false_trigger_share": 0.44302247815096524,
+      "missed_loss_share": 0.03989958132941164,
+      "missed_material_units": 0.10344827586206896
+     },
+     {
+      "threshold_ft": 0.5,
+      "units_triggered": 69,
+      "policies_triggered": 76834.0,
+      "false_trigger_share": 0.40450842075122995,
+      "missed_loss_share": 0.09786713004654538,
+      "missed_material_units": 0.1724137931034483
+     },
+     {
+      "threshold_ft": 0.75,
+      "units_triggered": 57,
+      "policies_triggered": 67279.0,
+      "false_trigger_share": 0.37869171658318346,
+      "missed_loss_share": 0.1618025054183487,
+      "missed_material_units": 0.29310344827586204
+     },
+     {
+      "threshold_ft": 1.0,
+      "units_triggered": 51,
+      "policies_triggered": 60600.0,
+      "false_trigger_share": 0.375,
+      "missed_loss_share": 0.21723171304518019,
+      "missed_material_units": 0.3620689655172414
+     },
+     {
+      "threshold_ft": 1.5,
+      "units_triggered": 43,
+      "policies_triggered": 52064.0,
+      "false_trigger_share": 0.34586278426551936,
+      "missed_loss_share": 0.2838674329898511,
+      "missed_material_units": 0.4482758620689655
+     },
+     {
+      "threshold_ft": 2.0,
+      "units_triggered": 32,
+      "policies_triggered": 42659.0,
+      "false_trigger_share": 0.37612227197074477,
+      "missed_loss_share": 0.4456942062328408,
+      "missed_material_units": 0.603448275862069
+     },
+     {
+      "threshold_ft": 2.5,
+      "units_triggered": 25,
+      "policies_triggered": 34000.0,
+      "false_trigger_share": 0.31691176470588234,
+      "missed_loss_share": 0.5063962346011026,
+      "missed_material_units": 0.6724137931034483
+     },
+     {
+      "threshold_ft": 3.0,
+      "units_triggered": 19,
+      "policies_triggered": 26031.0,
+      "false_trigger_share": 0.24455456955168836,
+      "missed_loss_share": 0.5576748496866918,
+      "missed_material_units": 0.7241379310344828
+     },
+     {
+      "threshold_ft": 4.0,
+      "units_triggered": 12,
+      "policies_triggered": 18101.0,
+      "false_trigger_share": 0.3516932766145517,
+      "missed_loss_share": 0.6930140555011245,
+      "missed_material_units": 0.8448275862068966
+     },
+     {
+      "threshold_ft": 5.0,
+      "units_triggered": 10,
+      "policies_triggered": 12308.0,
+      "false_trigger_share": 0.5172245693857653,
+      "missed_loss_share": 0.7925912731234873,
+      "missed_material_units": 0.8793103448275862
+     },
+     {
+      "threshold_ft": 6.0,
+      "units_triggered": 4,
+      "policies_triggered": 4955.0,
+      "false_trigger_share": 0.37598385469223006,
+      "missed_loss_share": 0.8891435749411399,
+      "missed_material_units": 0.9482758620689655
+     }
+    ],
     "fitted_on_all_units": {
      "step": {
       "threshold_ft": 0.5,
       "payout": 0.11321556855281267
      },
-     "linear": {
-      "intercept": 0.028677298758968902,
-      "slope_per_ft": 0.027230535152392543
+     "ramp": {
+      "threshold_ft": 0.0,
+      "slope_per_ft": 0.034745913038303156
      },
      "binned": {
       "bands_ft": [
@@ -83,7 +338,7 @@
        "inf"
       ],
       "payouts": [
-       0.008443939543549026,
+       0.0,
        0.04909542104151966,
        0.07089882401602669,
        0.12278840382899832,
@@ -96,16 +351,284 @@
     "cross_validated_basis_risk": {
      "no_payout": 0.007003588413040467,
      "step": 0.003966842917898193,
-     "linear": 0.0036504878622311667,
-     "binned": 0.005200149534589318,
-     "linear_minus_step_ci95": [
-      -0.002164863295635623,
-      0.002007452783022
+     "ramp": 0.0040649298137455225,
+     "binned": 0.005205930893583103,
+     "ramp_minus_step_ci95": [
+      -0.0021369050735101374,
+      0.003098695531352497
      ],
      "binned_minus_step_ci95": [
-      -0.0005647710647100617,
-      0.0033389881428727403
+      -0.0005548186633634216,
+      0.0033401627325829026
      ]
+    },
+    "where_ramp_payout": {
+     "sfha": {
+      "mostly_sfha": {
+       "units": 130,
+       "policies": 115717.0,
+       "mean_loss": 0.0825146139336659,
+       "basis_risk": 0.004669683802014285,
+       "under_payment_part": 0.0029065213089427004,
+       "over_payment_part": 0.0017631624930715848,
+       "payout_to_loss": 0.8424009414522394
+      },
+      "mostly_non_sfha": {
+       "units": 70,
+       "policies": 18065.0,
+       "mean_loss": 0.005211403244130678,
+       "basis_risk": 0.0001911231566463583,
+       "under_payment_part": 0.0001889454624742177,
+       "over_payment_part": 2.1776941721405862e-06,
+       "payout_to_loss": 0.37980574392453165
+      },
+      "non_minus_sfha_payout_to_loss_ci95": [
+       -1.0377367067306764,
+       0.1839994560531286
+      ]
+     },
+     "take_up": {
+      "low": {
+       "units": 67,
+       "policies": 8999.0,
+       "mean_loss": 0.02659158194338971,
+       "basis_risk": 0.0038668480579755926,
+       "under_payment_part": 0.0038585385555819553,
+       "over_payment_part": 8.309502393637011e-06,
+       "payout_to_loss": 0.13959800001418093
+      },
+      "mid": {
+       "units": 66,
+       "policies": 32833.0,
+       "mean_loss": 0.08118544154767775,
+       "basis_risk": 0.0062950653324799315,
+       "under_payment_part": 0.006257265719236669,
+       "over_payment_part": 3.779961324326303e-05,
+       "payout_to_loss": 0.2867907385950818
+      },
+      "high": {
+       "units": 67,
+       "policies": 91950.0,
+       "mean_loss": 0.07327491388715356,
+       "basis_risk": 0.0032879912409730016,
+       "under_payment_part": 0.0010829737059830302,
+       "over_payment_part": 0.002205017534989972,
+       "payout_to_loss": 1.0807105766578682
+      }
+     },
+     "residual_morans_i": {
+      "I": 0.2646563273360654,
+      "p_perm": 0.001
+     }
+    }
+   },
+   "grid": {
+    "n_units": 34,
+    "policies": 134033.0,
+    "material_loss_units": 14,
+    "spearman_depth_loss": 0.7224555073733788,
+    "pearson_depth_loss": 0.6062934207337428,
+    "step_curve": [
+     {
+      "threshold_ft": 0.0,
+      "units_triggered": 34,
+      "policies_triggered": 134033.0,
+      "false_trigger_share": 0.3499585922869741,
+      "missed_loss_share": 0.0,
+      "missed_material_units": 0.0
+     },
+     {
+      "threshold_ft": 0.25,
+      "units_triggered": 19,
+      "policies_triggered": 79174.0,
+      "false_trigger_share": 0.2600348599287645,
+      "missed_loss_share": 0.2803269489058211,
+      "missed_material_units": 0.21428571428571427
+     },
+     {
+      "threshold_ft": 0.5,
+      "units_triggered": 15,
+      "policies_triggered": 59430.0,
+      "false_trigger_share": 0.059178865892646815,
+      "missed_loss_share": 0.3608453830178543,
+      "missed_material_units": 0.2857142857142857
+     },
+     {
+      "threshold_ft": 0.75,
+      "units_triggered": 15,
+      "policies_triggered": 59430.0,
+      "false_trigger_share": 0.059178865892646815,
+      "missed_loss_share": 0.3608453830178543,
+      "missed_material_units": 0.2857142857142857
+     },
+     {
+      "threshold_ft": 1.0,
+      "units_triggered": 14,
+      "policies_triggered": 57658.0,
+      "false_trigger_share": 0.030264664053557183,
+      "missed_loss_share": 0.3615221422716209,
+      "missed_material_units": 0.2857142857142857
+     },
+     {
+      "threshold_ft": 1.5,
+      "units_triggered": 13,
+      "policies_triggered": 51689.0,
+      "false_trigger_share": 0.03375960068873455,
+      "missed_loss_share": 0.3937721504841236,
+      "missed_material_units": 0.35714285714285715
+     },
+     {
+      "threshold_ft": 2.0,
+      "units_triggered": 12,
+      "policies_triggered": 50460.0,
+      "false_trigger_share": 0.03458184700753072,
+      "missed_loss_share": 0.41705516515606345,
+      "missed_material_units": 0.42857142857142855
+     },
+     {
+      "threshold_ft": 2.5,
+      "units_triggered": 12,
+      "policies_triggered": 50460.0,
+      "false_trigger_share": 0.03458184700753072,
+      "missed_loss_share": 0.41705516515606345,
+      "missed_material_units": 0.42857142857142855
+     },
+     {
+      "threshold_ft": 3.0,
+      "units_triggered": 9,
+      "policies_triggered": 26137.0,
+      "false_trigger_share": 0.02984275165474232,
+      "missed_loss_share": 0.6032275513855339,
+      "missed_material_units": 0.5
+     },
+     {
+      "threshold_ft": 4.0,
+      "units_triggered": 5,
+      "policies_triggered": 11346.0,
+      "false_trigger_share": 0.021593513132381455,
+      "missed_loss_share": 0.856240193730183,
+      "missed_material_units": 0.7142857142857143
+     },
+     {
+      "threshold_ft": 5.0,
+      "units_triggered": 2,
+      "policies_triggered": 7712.0,
+      "false_trigger_share": 0.0,
+      "missed_loss_share": 0.91317741719757,
+      "missed_material_units": 0.8571428571428571
+     },
+     {
+      "threshold_ft": 6.0,
+      "units_triggered": 2,
+      "policies_triggered": 7712.0,
+      "false_trigger_share": 0.0,
+      "missed_loss_share": 0.91317741719757,
+      "missed_material_units": 0.8571428571428571
+     }
+    ],
+    "fitted_on_all_units": {
+     "step": {
+      "threshold_ft": 1.5,
+      "payout": 0.11560080886895965
+     },
+     "ramp": {
+      "threshold_ft": 0.0,
+      "slope_per_ft": 0.030791357420131216
+     },
+     "binned": {
+      "bands_ft": [
+       "0.0",
+       "0.25",
+       "0.5",
+       "1",
+       "2",
+       "3",
+       "5",
+       "inf"
+      ],
+      "payouts": [
+       0.0,
+       0.04019604256943433,
+       0.04019604256943433,
+       0.07604358651283445,
+       0.07604358651283445,
+       0.16580860889159285,
+       0.16580860889159285
+      ]
+     }
+    },
+    "cross_validated_basis_risk": {
+     "no_payout": 0.004159502975976059,
+     "step": 0.002420273445929796,
+     "ramp": 0.0015207472764744783,
+     "binned": 0.002673720164487874,
+     "ramp_minus_step_ci95": [
+      -0.001079806422487867,
+      -0.00028730711748098235
+     ],
+     "binned_minus_step_ci95": [
+      -0.0004231939793509191,
+      0.0018913370838320553
+     ]
+    },
+    "where_ramp_payout": {
+     "sfha": {
+      "mostly_sfha": {
+       "units": 27,
+       "policies": 126430.0,
+       "mean_loss": 0.07792724362877099,
+       "basis_risk": 0.001612186417885666,
+       "under_payment_part": 0.001198897990698639,
+       "over_payment_part": 0.0004132884271870271,
+       "payout_to_loss": 0.7168100529873047
+      },
+      "mostly_non_sfha": {
+       "units": 7,
+       "policies": 7603.0,
+       "mean_loss": 0.0005481406674047112,
+       "basis_risk": 2.0924561607120072e-07,
+       "under_payment_part": 2.0606234675603474e-07,
+       "over_payment_part": 3.183269315165982e-09,
+       "payout_to_loss": 0.04232725314389155
+      },
+      "non_minus_sfha_payout_to_loss_ci95": [
+       -1.0619096983683187,
+       -0.20595534624802017
+      ]
+     },
+     "take_up": {
+      "low": {
+       "units": 12,
+       "policies": 16934.0,
+       "mean_loss": 0.07284938952229379,
+       "basis_risk": 0.0037682947088206126,
+       "under_payment_part": 0.0037682947088206126,
+       "over_payment_part": 0.0,
+       "payout_to_loss": 0.08202443736655857
+      },
+      "mid": {
+       "units": 11,
+       "policies": 61241.0,
+       "mean_loss": 0.048180951399312104,
+       "basis_risk": 0.0012265057896428155,
+       "under_payment_part": 0.0011842462672320532,
+       "over_payment_part": 4.225952241076228e-05,
+       "payout_to_loss": 0.2633651559694376
+      },
+      "high": {
+       "units": 11,
+       "policies": 55858.0,
+       "mean_loss": 0.10154727556776104,
+       "basis_risk": 0.0011619745792011856,
+       "under_payment_part": 0.0002728617459508914,
+       "over_payment_part": 0.0008891128332502943,
+       "payout_to_loss": 1.0902502221387813
+      }
+     },
+     "residual_morans_i": {
+      "I": 0.11431980355171824,
+      "p_perm": 0.033
+     }
     }
    }
   }
