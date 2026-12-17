@@ -98,7 +98,7 @@ To show how much aggregation and normalization matter, we also repeat a design c
 \subsection{Frequency and severity across scales}
 \label{sec:scales}
 
-Mean Category~1 MOM depth tracks the claim rate strongly at all three scales (Table~\ref{tab:units}, Fig.~\ref{fig:units}a--c). The damage ratio also rises with depth at block-group and tract scale ($r\approx0.45$), but not on the grid (Fig.~\ref{fig:units}d--f), where a 0.1$^\circ$ cell averages surge-flooded and dry neighbourhoods together. Dollar payouts correlate slightly more strongly with depth than damage ratios do (0.50 versus 0.43 for block groups), consistent with part of the payout signal reflecting property value rather than hazard.
+Mean Category~1 MOM depth tracks the claim rate strongly at all three scales (Table~\ref{tab:units}, Figs.~\ref{fig:units}a--c, \ref{fig:dose} and \ref{fig:robust}a). The damage ratio also rises with depth at block-group and tract scale ($r\approx0.45$; Fig.~\ref{fig:robust}b), but not on the grid (Fig.~\ref{fig:units}d--f), where a 0.1$^\circ$ cell averages surge-flooded and dry neighbourhoods together. Dollar payouts correlate slightly more strongly with depth than damage ratios do (0.50 versus 0.43 for block groups), consistent with part of the payout signal reflecting property value rather than hazard.
 
 \begin{table*}[t]
 \caption{Correlation of mean Category~1 MOM depth with Hurricane Ian outcomes. Brackets give 95\,\% spatial block-bootstrap intervals; for the damage ratio, the number of units is given in parentheses.}
@@ -122,8 +122,20 @@ Residual Moran's $I$, claim rate ($p$) & 0.39 (0.001) & 0.28 (0.001) & 0.12 (0.0
 
 \begin{figure*}[t]
 \includegraphics[width=\textwidth]{figures/figure2_units.png}
-\caption{Mean Category~1 MOM depth against (a--c) the Hurricane Ian claim rate and (d--f) the mean damage ratio, for census block groups, tracts and the 0.1$^\circ$ grid. Lines are OLS fits; panel titles give Pearson's $r$ with its 95\,\% spatial block-bootstrap interval.}
+\caption{Mean Category~1 MOM depth against (a--c) the Hurricane Ian claim rate and (d--f) the mean damage ratio, for census block groups, tracts and the 0.1$^\circ$ grid. Solid lines join policy-weighted (a, b) or claim-weighted (d, e) means within depth classes; dashed lines (c, f) are OLS fits. Panel subtitles give Pearson's $r$ and Spearman's $\rho$ with 95\,\% spatial block-bootstrap intervals.}
 \label{fig:units}
+\end{figure*}
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/figure4_dose_response.png}
+\caption{Block-group claim rate and Category~1 MOM depth ($n=457$). (a) Claims divided by policies in force, pooled within depth classes, with 95\,\% spatial block-bootstrap intervals; $n$ is the number of block groups in each class. (b) Binomial (logit) fit of claims out of policies on depth, with a 95\,\% interval from resampling spatial blocks; circles are block groups, scaled by policies in force. The fit has an odds ratio of 3.2 per metre and a Pearson dispersion of 76.}
+\label{fig:dose}
+\end{figure*}
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/figure8_robustness.png}
+\caption{Sensitivity of the depth--outcome correlations. (a) Claim-rate $r$ against the minimum number of policies per unit (with at least 50 buildings) and (b) damage-ratio $r$ against the minimum number of claims with a damage ratio, for block groups and tracts; shading gives 95\,\% spatial block-bootstrap intervals and dotted lines mark the thresholds used. (c) Pearson's $r$ of mean Category~1 MOM depth with the claim rate and mean damage ratio (circles) and with the raw claim count and mean payout (diamonds), for Hurricane Ian claims on the same units.}
+\label{fig:robust}
 \end{figure*}
 
 \subsection{Normalization and scale change the conclusions}
@@ -131,13 +143,19 @@ Residual Moran's $I$, claim rate ($p$) & 0.39 (0.001) & 0.28 (0.001) & 0.12 (0.0
 
 The coarse design gives the opposite picture. With raw counts and payouts on the 0.1$^\circ$ grid and claims from all years (37 cells), mean exposure correlates with claim count at $r=0.35$ and with mean payout at $r=0.49$. Restricting claims to Ian's date window (34 cells) gives $r=0.21$ and $r=0.49$. This design suggests a robust severity signal and a weak, window-sensitive frequency signal.
 
-Census units and rates reverse that reading: frequency is robust at every scale, and severity is the scale-dependent result (Table~\ref{tab:units}). The grid's weak frequency signal came from counting claims rather than rating them: at grid scale, raw counts correlate with depth at $r=0.24$, rates at 0.71.
+Census units and rates reverse that reading: frequency is robust at every scale, and severity is the scale-dependent result (Table~\ref{tab:units}). The grid's weak frequency signal came from counting claims rather than rating them: at grid scale, raw counts correlate with depth at $r=0.24$, rates at 0.71 (Fig.~\ref{fig:robust}c).
 
 The apparent share of losses outside the surge zone also depends on the unit. On the grid, 36\,\% of Ian claims fall in cells whose mean MOM depth is below 0.20\,m (equivalent to an exposure score below 0.02 in the coarse design). For block groups the share is 18\,\%, and only 1.4\,\% of claims fall in block groups where no building has any modelled surge. A 0.1$^\circ$ cell that straddles the coast can be labelled ``low exposure'' while containing heavily flooded blocks.
 
 \subsection{Flood zone and take-up}
 
-Nearly all Ian claims (97\,\%) and 81\,\% of policies were rated inside the SFHA. Inside it, MOM depth tracks the block-group claim rate closely ($\rho=0.73$ [0.63, 0.82]); outside it, the relationship is less than half as strong ($\rho=0.32$ [0.17, 0.46]). Median take-up across the analysed block groups is 31\,\% of footprints. By tercile of take-up, the block-group claim-rate correlation is $r=0.81$ (low), 0.78 (middle) and 0.51 (high). High-take-up units are also the most exposed, with a mean depth of 0.55\,m against 0.07\,m in the low tercile, so the effects of take-up and hazard cannot be separated here.
+Nearly all Ian claims (97\,\%) and 81\,\% of policies were rated inside the SFHA. Inside it, MOM depth tracks the block-group claim rate closely ($\rho=0.73$ [0.63, 0.82]; Fig.~\ref{fig:floodzone}); outside it, the relationship is less than half as strong ($\rho=0.32$ [0.17, 0.46]). Median take-up across the analysed block groups is 31\,\% of footprints. By tercile of take-up, the block-group claim-rate correlation is $r=0.81$ (low), 0.78 (middle) and 0.51 (high). High-take-up units are also the most exposed, with a mean depth of 0.55\,m against 0.07\,m in the low tercile, so the effects of take-up and hazard cannot be separated here.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/figure5_flood_zone.png}
+\caption{Pearson's $r$ (circles) and Spearman's $\rho$ (diamonds) between mean Category~1 MOM depth and the Hurricane Ian claim rate, with 95\,\% spatial block-bootstrap intervals, at (a) block-group, (b) tract and (c) grid scale. Rows give all policies, policies inside and outside the SFHA (units with at least 20 such policies), and terciles of take-up; numbers on the right are units per row.}
+\label{fig:floodzone}
+\end{figure*}
 
 \subsection{Spatially corrected inference}
 
@@ -185,14 +203,14 @@ Category & Bias (m) & RMSE (m) & $r$ at marks & Marks within 0.30\,m & Buildings
 
 \begin{figure*}[t]
 \includegraphics[width=\textwidth]{figures/figure3_categories.png}
-\caption{(a) MOM depth at the 239 USGS high-water marks against each mark's observed height above ground, for Category~1 and Category~4 (Ian's landfall category). (b) Block-group correlation of mean MOM depth with the claim rate ($n=457$) and the damage ratio ($n=209$) for each category, with 95\,\% spatial block-bootstrap intervals.}
+\caption{(a) MOM depth at the 239 USGS high-water marks against each mark's observed height above ground, for Category~1 and Category~4 (Ian's landfall category); the line is 1:1. (b) Mean bias (dots) and RMSE (bars) at the marks for each category. (c) Block-group correlation of mean MOM depth with the claim rate ($n=457$) and the damage ratio ($n=209$) for each category, with 95\,\% spatial block-bootstrap intervals.}
 \label{fig:categories}
 \end{figure*}
 
 \subsection{Observed depth: a limit of MOM, or of depth itself?}
 \label{sec:observed}
 
-The observed depth surface is more accurate than MOM at the marks. Leave-one-out prediction gives a bias of $+0.18$\,m, an RMSE of 0.47\,m and $r=0.85$, against $+0.08$\,m, 0.63\,m and 0.61 for Category~1 MOM at the same 237 marks (two isolated marks, each more than 7\,km from any other mark, cannot be predicted at either radius). Most of the positive bias reflects the DEM, which lies on average 0.18\,m below the surveyed ground at the marks (RMSE 0.47\,m); a constant offset of this kind does not affect correlations.
+The observed depth surface is more accurate than MOM at the marks (Fig.~\ref{fig:errors}). Leave-one-out prediction gives a bias of $+0.18$\,m, an RMSE of 0.47\,m and $r=0.85$, against $+0.08$\,m, 0.63\,m and 0.61 for Category~1 MOM at the same 237 marks (two isolated marks, each more than 7\,km from any other mark, cannot be predicted at either radius). Most of the positive bias reflects the DEM, which lies on average 0.18\,m below the surveyed ground at the marks (RMSE 0.47\,m); a constant offset of this kind does not affect correlations.
 
 Against losses, however, the two depths perform almost identically (Table~\ref{tab:observed}). Observed depth predicts both outcomes only marginally better than MOM, well within the sampling uncertainty (for example, the bootstrap interval for the observed-depth damage-ratio correlation for block groups is [0.11, 0.63]). Averaged over a block group, the two depths are almost the same variable ($r=0.95$). With a 5\,km search radius (254 block groups) the claim-rate correlations are 0.60 (observed) and 0.58 (MOM), and the damage-ratio correlations 0.41 and 0.37.
 
@@ -212,6 +230,12 @@ $r$ between unit-mean depths & 0.95 & 0.97 \\
 \belowtable{}
 \end{table}
 
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/figure7_error_maps.png}
+\caption{Depth error at the USGS high-water marks: (a) Category~1 MOM depth minus observed height above ground ($n=239$); (b) observed depth from leave-one-out inverse-distance interpolation of the marks within 2\,km, minus observed height ($n=237$). Grey dots are block-group centroids.}
+\label{fig:errors}
+\end{figure*}
+
 \section{Discussion}
 \label{sec:discussion}
 
@@ -228,7 +252,13 @@ The coarse design (counts and payouts on a 0.1$^\circ$ grid) reached the opposit
 Normalizing by policies in force corrects for how many buildings are insured, not for which ones; this is the bias behind the retraction discussed in Sect.~1. Inside the SFHA, federally backed mortgages require flood insurance, so policyholders there approximate the set of mortgaged buildings. Outside it, take-up is voluntary and low, and the surge--claim relationship is weak. Our results therefore describe insured losses. Conclusions about all buildings would need a comparison with all damage, for example FEMA Individual Assistance inspections.
 
 \subsection{Limitations}
-The results are for areal units, not buildings, and come from one county and one storm; the category result in particular needs replication on other events with dense high-water-mark surveys. The high-water marks are coastal, so the observed-depth analysis covers 23\,\% of buildings (51\,\% with a 5\,km radius). Inverse-distance interpolation ignores barriers such as causeways and seawalls, and marks survive least where destruction was greatest, which may understate peak water. Take-up is only approximate, and about a quarter of claims lack a property value and drop out of the damage-ratio analysis. Finally, the claims' own water-depth fields were not used, because their units are ambiguous in FEMA's data dictionary.
+The results are for areal units, not buildings, and come from one county and one storm; the category result in particular needs replication on other events with dense high-water-mark surveys. The high-water marks are coastal, so the observed-depth analysis covers 23\,\% of buildings (51\,\% with a 5\,km radius). Inverse-distance interpolation ignores barriers such as causeways and seawalls, and marks survive least where destruction was greatest, which may understate peak water (Fig.~\ref{fig:hwmarea}). Take-up is only approximate, and about a quarter of claims lack a property value and drop out of the damage-ratio analysis. Finally, the claims' own water-depth fields were not used, because their units are ambiguous in FEMA's data dictionary.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/figure6_hwm_by_area.png}
+\caption{USGS high-water marks (height above ground) by area of Lee County, with the median of the marks and the median Category~1 MOM depth at the marks. Shaded bands give the maximum inundation ranges reported for Hurricane Ian by \citet{Bucci2023}; the Sanibel range is for the eastern part of the island. Area boundaries are approximate.}
+\label{fig:hwmarea}
+\end{figure*}
 
 \conclusions
 
