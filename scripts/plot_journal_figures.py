@@ -29,6 +29,9 @@ DATA = ROOT / "paper" / "data"
 OUT = ROOT / "paper" / "manuscript" / "figures"
 
 FT_TO_M = 0.3048
+# Optional county outline for Fig. 1: the same TIGER/Line file validate_units.py
+# reads. Drawn only when the file is present locally (it is not committed).
+TIGER_2020_BG = ROOT / "data" / "raw" / "tiger" / "tl_2020_12_bg.zip"
 MIN_POLICIES, MIN_BUILDINGS, MIN_DAMAGE_CLAIMS = 20, 50, 5
 INK, MUTED, GRID, ACCENT, GREY = "#222222", "#666666", "#e3e3e3", "#1f5fa8", "#8a8a8a"
 
@@ -58,6 +61,24 @@ def _clean(ax) -> None:
     ax.tick_params(labelsize=8)
 
 
+def _county_outline():
+    """Lee County outline from 2020 TIGER/Line block groups, or None if absent."""
+    if not TIGER_2020_BG.exists():
+        print(f"note: {TIGER_2020_BG} not found; Fig. 1 drawn without the county outline")
+        return None
+    import geopandas as gpd
+
+    bg = gpd.read_file(TIGER_2020_BG)
+    lee = bg[(bg["STATEFP"] == "12") & (bg["COUNTYFP"] == "071") & (bg["ALAND"] > 0)]
+    return lee.to_crs(4326).dissolve()
+
+
+def _scale_bar(ax, x0=-81.67, y0=26.33, km=10) -> None:
+    dlon = km / (111.32 * np.cos(np.radians(y0)))
+    ax.plot([x0, x0 + dlon], [y0, y0], color="black", lw=1.5, zorder=4)
+    ax.text(x0 + dlon / 2, y0 + 0.012, f"{km} km", ha="center", fontsize=7.5, zorder=4)
+
+
 def study_area(path: Path) -> None:
     bg = pd.read_csv(DATA / "units" / "block_group.csv")
     hwm = pd.read_csv(DATA / "categories" / "hwm_points.csv")
@@ -68,7 +89,10 @@ def study_area(path: Path) -> None:
         (used["mean_surge_ft"] * FT_TO_M, "Mean Category 1 MOM depth (m)", "YlGnBu", 0, 2),
         (used["claim_rate"], "Ian claim rate (claims ÷ policies in force)", "OrRd", 0, 1),
     ]
+    outline = _county_outline()
     for ax, (values, label, cmap, vmin, vmax) in zip(axes, panels):
+        if outline is not None:
+            outline.boundary.plot(ax=ax, color="#9a9a9a", linewidth=0.5, zorder=0)
         ax.scatter(bg["lon"], bg["lat"], s=4, color="#d0d0d0", lw=0, zorder=1)
         sc = ax.scatter(used["lon"], used["lat"], c=values, cmap=cmap, vmin=vmin, vmax=vmax,
                         s=np.clip(used["policies"] / 12, 6, 90), lw=0.3, edgecolor="#555555", zorder=2)
@@ -76,20 +100,18 @@ def study_area(path: Path) -> None:
         cb.set_label(label)
         cb.outline.set_linewidth(0.4)
         ax.set_aspect(1 / np.cos(np.radians(26.55)))
-        ax.set_xlabel("Longitude (°)", fontsize=8)
+        ax.set_xlabel("Longitude (°, WGS 84 / EPSG:4326)", fontsize=8)
         ax.tick_params(labelsize=8)
-    axes[0].set_ylabel("Latitude (°)", fontsize=8)
+    axes[0].set_ylabel("Latitude (°, WGS 84 / EPSG:4326)", fontsize=8)
     axes[0].set_xlim(-82.30, -81.54)
     axes[0].set_ylim(26.30, 26.79)
     axes[1].scatter(hwm["longitude_dd"], hwm["latitude_dd"], marker="^", s=12, color="black", lw=0,
                     zorder=3, label=f"USGS high-water mark (n = {len(hwm)})")
-    axes[1].legend(loc="lower left", frameon=False, fontsize=8)
+    axes[1].legend(loc="upper right", frameon=True, framealpha=0.9, edgecolor="none", fontsize=8)
     for ax, tag in zip(axes, ("(a)", "(b)")):
         ax.text(0.02, 0.97, tag, transform=ax.transAxes, va="top", fontweight="bold")
-    x0, y0 = -81.67, 26.33
-    dlon = 10 / (111.32 * np.cos(np.radians(26.4)))
-    axes[0].plot([x0, x0 + dlon], [y0, y0], color="black", lw=1.5)
-    axes[0].text(x0 + dlon / 2, y0 + 0.012, "10 km", ha="center", fontsize=7.5)
+    for ax in axes:
+        _scale_bar(ax)
     fig.savefig(path, dpi=300, bbox_inches="tight", pad_inches=0.05)
     plt.close(fig)
 
@@ -108,15 +130,18 @@ def units(path: Path) -> None:
             x = d["mean_surge_ft"].to_numpy() * FT_TO_M
             y = d[col].to_numpy()
             size = 60 if unit == "grid" else (20 if unit == "tract" else 9)
-            ax.scatter(x, y, s=size, color=ACCENT, alpha=0.5 if unit != "grid" else 0.85,
+            ax.scatter(x, y, s=size, color=ACCENT, alpha=0.3 if unit != "grid" else 0.85,
                        edgecolors="white", linewidths=0.4, zorder=2)
             slope, intercept = np.polyfit(x, y, 1)
             xl = np.linspace(x.min(), x.max(), 2)
             ax.plot(xl, slope * xl + intercept, color=INK, linewidth=1.2, alpha=0.7, zorder=3)
             r = results["units"][unit][key]
             lo, hi = r["pearson_ci95"]
-            ax.set_title(f"{'(' + 'abcdef'[i * 3 + j] + ')'} {unit_label}: r = {r['pearson']:.2f} "
-                         f"[{lo:.2f}, {hi:.2f}], n = {r['n']}", fontsize=8.5, loc="left", color=INK)
+            slo, shi = r["spearman_ci95"]
+            ax.set_title(f"{'(' + 'abcdef'[i * 3 + j] + ')'} {unit_label}, n = {r['n']}\n"
+                         f"r = {r['pearson']:.2f} [{lo:.2f}, {hi:.2f}], "
+                         f"ρ = {r['spearman']:.2f} [{slo:.2f}, {shi:.2f}]",
+                         fontsize=8, loc="left", color=INK)
             if j == 0:
                 ax.set_ylabel(ylabel)
             if i == 1:
