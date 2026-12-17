@@ -25,8 +25,11 @@ def _connect() -> duckdb.DuckDBPyConnection:
 
 
 def _latest_release(con: duckdb.DuckDBPyConnection) -> str:
-    """Resolve the current release version from Overture's STAC catalog so
+    """Return the pinned release if settings.overture_release is set,
+    otherwise resolve the current one from Overture's STAC catalog so
     queries never go stale as new releases ship."""
+    if settings.overture_release:
+        return settings.overture_release
     return con.execute(
         f"SELECT latest FROM '{settings.overture_stac_catalog}'"
     ).fetchone()[0]
@@ -64,6 +67,7 @@ def get_buildings(
     min_lon, min_lat, max_lon, max_lat = bbox
     con = _connect()
     release = _latest_release(con)
+    print(f"Overture buildings release: {release}")
     buildings_url = settings.overture_buildings_s3.format(release=release)
     query = f"""
         SELECT

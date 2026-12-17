@@ -1,0 +1,8 @@
+area,n,observed_mean_m,observed_max_m,cat1_mean_m,cat1_bias_m,cat1_rmse_m,cat4_bias_m,nhc_max_inundation_ft
+Cape Coral,10,0.4142,1.0638,0.6096,0.1954,0.3911,4.4931,6-9
+Fort Myers (Caloosahatchee),56,0.6706,1.3503,0.7266,0.0561,0.2859,4.2879,5-8
+Fort Myers Beach / Estero Island,23,1.9750,3.7978,1.8619,-0.1130,0.9385,3.5446,10-15
+Pine Island,19,0.3091,1.0973,1.1390,0.8299,0.9823,4.3270,6-9
+Sanibel and Captiva,63,1.6384,2.8133,1.2773,-0.3611,0.6870,3.1562,9-13 (eastern Sanibel)
+other,68,1.0660,2.5329,1.4142,0.3481,0.5677,4.5459,
+all,239,1.1243,3.7978,1.2045,0.0803,0.6349,4.0031,

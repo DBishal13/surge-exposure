@@ -45,17 +45,23 @@ Here we test SLOSH MOM against the insured losses of Hurricane Ian, which made l
 
 Lee County, Florida (FIPS 12071), includes Fort Myers Beach, Sanibel, Cape Coral and Fort Myers (Fig.~\ref{fig:area}). Hurricane Ian brought extensive coastal surge to the barrier islands and the Caloosahatchee estuary, and heavy rain inland.
 
-\paragraph{Storm-surge envelopes.} NOAA's national MOM product (version~4) provides one high-tide raster for each hurricane category from 1 to 5 \citep{NHC2026}. Each cell holds the maximum surge depth above ground across all hypothetical storms of that category in the SLOSH basin's set of Maximum Envelopes of Water (MEOWs). Depths are stored in 1\,ft (0.30\,m) classes; we use each class midpoint, and zero outside the envelope. No leveed cells occur in Lee County in the Category~1 raster. All depths below are reported in metres.
+\subsection{Storm-surge envelopes}
+NOAA's national MOM product (version~4) provides one high-tide raster for each hurricane category from 1 to 5 \citep{NHC2026}. Each cell holds the maximum surge depth above ground across all hypothetical storms of that category in the SLOSH basin's set of Maximum Envelopes of Water (MEOWs). Depths are stored in 1\,ft (0.30\,m) classes; we use each class midpoint, and zero outside the envelope. No leveed cells occur in Lee County in the Category~1 raster. All depths below are reported in metres.
 
-\paragraph{Buildings.} All 366\,764 building footprints from Overture Maps \citep{Overture2026} that fall within the county's 2020 census block groups were reduced to centroids.
+\subsection{Buildings}
+All 366\,764 building footprints from Overture Maps \citep{Overture2026} that fall within the county's 2020 census block groups were reduced to centroids.
 
-\paragraph{Claims.} OpenFEMA NFIP redacted claims \citep{FEMAOpen} were filtered to Lee County and to FEMA event designation FL0222 (Hurricane Ian), giving 28\,616 claims. Filtering on the event designation, rather than on the date of loss alone, avoids most of the misattribution problems documented for Florida claims by \citet{Shin2022}. Of these claims, 99.7\,\% carry a usable block-group code. The codes mix 2010 and 2020 census vintages; each of the 214 codes found only in 2010 was assigned to the 2020 block group it overlaps most by area. The damage ratio is building damage divided by building property value, capped at 1; it is available for 21\,307 claims, the rest having a missing or zero property value.
+\subsection{Claims}
+OpenFEMA NFIP redacted claims \citep{FEMAOpen} were filtered to Lee County and to FEMA event designation FL0222 (Hurricane Ian), giving 28\,616 claims. Filtering on the event designation, rather than on the date of loss alone, avoids most of the misattribution problems documented for Florida claims by \citet{Shin2022}. Of these claims, 99.7\,\% carry a usable block-group code. The codes mix 2010 and 2020 census vintages; each of the 214 codes found only in 2010 was assigned to the 2020 block group it overlaps most by area. The damage ratio is building damage divided by building property value, capped at 1; it is available for 21\,307 claims, the rest having a missing or zero property value.
 
-\paragraph{Policies.} OpenFEMA NFIP redacted policies \citep{FEMAOpen} in force on 28~September 2022 give 134\,046 policies, 99.96\,\% with a usable block-group code. Each policy was classed as inside or outside the Special Flood Hazard Area (SFHA), defined as rated flood zones beginning with A or V.
+\subsection{Policies}
+OpenFEMA NFIP redacted policies \citep{FEMAOpen} in force on 28~September 2022 give 134\,046 policies, 99.96\,\% with a usable block-group code. Each policy was classed as inside or outside the Special Flood Hazard Area (SFHA), defined as rated flood zones beginning with A or V.
 
-\paragraph{High-water marks.} USGS Short-Term Network event 325 \citep{USGSSTN} contains 257 high-water marks in Lee County. Of these, 244 are coastal and of fair quality or better (vertical uncertainty 0.06\,m or less), and 239 of those report a height above ground. Each mark has a surveyed water-surface elevation in NAVD88; 96\,\% are seed lines.
+\subsection{High-water marks}
+USGS Short-Term Network event 325 \citep{USGSSTN} contains 257 high-water marks in Lee County. Of these, 244 are coastal and of fair quality or better (vertical uncertainty 0.06\,m or less), and 239 of those report a height above ground. Each mark has a surveyed water-surface elevation in NAVD88; 96\,\% are seed lines.
 
-\paragraph{Ground elevation.} We use the USGS 3D Elevation Program 1/3-arc-second (about 10\,m) digital elevation model (DEM), referenced to NAVD88 \citep{USGS3DEP}.
+\subsection{Ground elevation}
+We use the USGS 3D Elevation Program 1/3-arc-second (about 10\,m) digital elevation model (DEM), referenced to NAVD88 \citep{USGS3DEP}.
 
 \begin{figure*}[t]
 \includegraphics[width=\textwidth]{figures/figure1_study_area.png}
@@ -66,19 +72,26 @@ Lee County, Florida (FIPS 12071), includes Fort Myers Beach, Sanibel, Cape Coral
 \section{Methods}
 \label{sec:methods}
 
-\paragraph{Exposure.} For each areal unit, exposure is the mean MOM depth over the unit's buildings. Category~1 is the main analysis. The comparison between categories (Sect.~\ref{sec:categories}) was carried out after the main analysis had been fixed, and all five categories are reported.
+\subsection{Exposure}
+For each areal unit, exposure is the mean MOM depth over the unit's buildings. Category~1 is the main analysis. The comparison between categories (Sect.~\ref{sec:categories}) was carried out after the main analysis had been fixed, and all five categories are reported.
 
-\paragraph{Outcomes.} The claim rate is the number of Ian claims divided by the number of policies in force. The mean damage ratio is computed over the claims that have one. The mean payout (building plus contents, in US dollars) is reported only to show what the dollar measure adds. Take-up is approximated as policies divided by building footprints. Because it exceeds 1 where condominium policies outnumber footprints, it is used only to form terciles.
+\subsection{Outcomes}
+The claim rate is the number of Ian claims divided by the number of policies in force. The mean damage ratio is computed over the claims that have one. The mean payout (building plus contents, in US dollars) is reported only to show what the dollar measure adds. Take-up is approximated as policies divided by building footprints. Because it exceeds 1 where condominium policies outnumber footprints, it is used only to form terciles.
 
-\paragraph{Units.} We use 2020 census block groups, tracts (formed by truncating block-group codes) and a 0.1$^\circ$ grid (formed by rounding coordinates). A unit is included if it has at least 20 policies and 50 buildings; the damage-ratio analysis additionally requires at least five claims with a damage ratio.
+\subsection{Units}
+We use 2020 census block groups, tracts (formed by truncating block-group codes) and a 0.1$^\circ$ grid (formed by rounding coordinates). A unit is included if it has at least 20 policies and 50 buildings; the damage-ratio analysis additionally requires at least five claims with a damage ratio.
 
-\paragraph{Statistics.} We report Pearson's $r$ and Spearman's $\rho$. Confidence intervals (95\,\%) come from a spatial block bootstrap with 2000 replicates that resamples whole 0.1$^\circ$ blocks (0.2$^\circ$ blocks for the grid). Residual clustering is measured with Moran's $I$ of the ordinary least squares (OLS) residuals, using eight-nearest-neighbour weights and 999 permutations. Because spatial autocorrelation inflates the apparent sample size, significance is assessed with the modified $t$ test of \citet{Dutilleul1993}, following \citet{Clifford1989}, which estimates an effective sample size from the correlograms of both variables (13 distance classes up to half the maximum distance). Finally, a spatial error model is fitted by maximum likelihood with the same weights \citep{Rey2007}.
+\subsection{Statistics}
+We report Pearson's $r$ and Spearman's $\rho$. Confidence intervals (95\,\%) come from a spatial block bootstrap with 2000 replicates that resamples whole 0.1$^\circ$ blocks (0.2$^\circ$ blocks for the grid). Residual clustering is measured with Moran's $I$ of the ordinary least squares (OLS) residuals, using eight-nearest-neighbour weights and 999 permutations. Because spatial autocorrelation inflates the apparent sample size, significance is assessed with the modified $t$ test of \citet{Dutilleul1993}, following \citet{Clifford1989}, which estimates an effective sample size from the correlograms of both variables (13 distance classes up to half the maximum distance). Finally, a spatial error model is fitted by maximum likelihood with the same weights \citep{Rey2007}.
 
-\paragraph{Category comparison.} For each MOM category, depth at each high-water mark is compared with the mark's observed height above ground (bias, root-mean-square error (RMSE) and $r$). Every building is then re-scored with that category and the unit analysis repeated.
+\subsection{Category comparison}
+For each MOM category, depth at each high-water mark is compared with the mark's observed height above ground (bias, root-mean-square error (RMSE) and $r$). Every building is then re-scored with that category and the unit analysis repeated.
 
-\paragraph{Observed depth.} The marks' water-surface elevations are interpolated to each building by inverse-distance weighting with power~2, using the eight nearest marks within 2\,km (5\,km as a sensitivity check). Observed depth is the interpolated water surface minus DEM ground elevation, floored at zero. Its accuracy is checked at the marks by leave-one-out prediction of each mark's height above ground from the remaining marks. The comparison with MOM is restricted to units in which at least 80\,\% of buildings have an observed depth, and uses the same units scored with Category~1 MOM.
+\subsection{Observed depth}
+The marks' water-surface elevations are interpolated to each building by inverse-distance weighting with power~2, using the eight nearest marks within 2\,km (5\,km as a sensitivity check). Observed depth is the interpolated water surface minus DEM ground elevation, floored at zero. Its accuracy is checked at the marks by leave-one-out prediction of each mark's height above ground from the remaining marks. The comparison with MOM is restricted to units in which at least 80\,\% of buildings have an observed depth, and uses the same units scored with Category~1 MOM.
 
-\paragraph{Coarse comparison.} To show how much aggregation and normalization matter, we also repeat a design common in quick validations: raw claim counts and mean dollar payouts against mean exposure on the 0.1$^\circ$ grid, using claims from all years or from Ian's date window only. This comparison uses a random sample of up to 500 buildings per cell (Appendix~\ref{app:software}) and an exposure score proportional to Category~1 MOM depth, capped at 6.1\,m (20\,ft).
+\subsection{Coarse comparison}
+To show how much aggregation and normalization matter, we also repeat a design common in quick validations: raw claim counts and mean dollar payouts against mean exposure on the 0.1$^\circ$ grid, using claims from all years or from Ian's date window only. This comparison uses a random sample of up to 500 buildings per cell (Appendix~\ref{app:software}) and an exposure score proportional to Category~1 MOM depth, capped at 6.1\,m (20\,ft).
 
 \section{Results}
 
@@ -202,15 +215,20 @@ $r$ between unit-mean depths & 0.95 & 0.97 \\
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{Where versus how badly.} Category~1 MOM depth is a good proxy for where insured buildings flooded in Ian, and a moderate one for how badly. The moderate severity result is not mainly a failure of the envelope: Ian's observed water, interpolated from high-water marks, does barely better, and explains about a fifth of the variation in block-group damage ratio. At block-group scale, the errors of a reasonable envelope largely average out. What is missing is building-level information such as first-floor elevation, construction type and age, wave action and debris, and the duration of flooding. This agrees with \citet{Wing2020}, who found that depth alone is a poor predictor of NFIP loss magnitude, and with FEMA's own analysis of Ian claims for single-family houses in Lee County, which compared losses by construction era and elevation \citep{FEMA2023}. The NFIP claims records include the difference between a building's elevation and the base flood elevation, which is a natural next covariate.
+\subsection{Where versus how badly}
+Category~1 MOM depth is a good proxy for where insured buildings flooded in Ian, and a moderate one for how badly. The moderate severity result is not mainly a failure of the envelope: Ian's observed water, interpolated from high-water marks, does barely better, and explains about a fifth of the variation in block-group damage ratio. At block-group scale, the errors of a reasonable envelope largely average out. What is missing is building-level information such as first-floor elevation, construction type and age, wave action and debris, and the duration of flooding. This agrees with \citet{Wing2020}, who found that depth alone is a poor predictor of NFIP loss magnitude, and with FEMA's own analysis of Ian claims for single-family houses in Lee County, which compared losses by construction era and elevation \citep{FEMA2023}. The NFIP claims records include the difference between a building's elevation and the base flood elevation, which is a natural next covariate.
 
-\paragraph{Do not match the envelope to the storm's category.} The obvious way to use MOM for a real storm is to choose the raster for its category. For Ian, that is the second-worst of five choices. A MOM is the cell-by-cell worst case over hundreds of storm tracks, headings, forward speeds and landfall points. It answers ``how bad could it get here'' for a category, not ``how bad did it get'' for one storm of that category. The Category~4 envelope is wet at 80\,\% of Lee County's buildings, and so erases most of the contrast between flooded and dry neighbourhoods that the claims respond to. One storm cannot establish whether a lower category fits better in general, but where high-water marks exist they offer a cheap check of the choice.
+\subsection{Do not match the envelope to the storm's category}
+The obvious way to use MOM for a real storm is to choose the raster for its category. For Ian, that is the second-worst of five choices. A MOM is the cell-by-cell worst case over hundreds of storm tracks, headings, forward speeds and landfall points. It answers ``how bad could it get here'' for a category, not ``how bad did it get'' for one storm of that category. The Category~4 envelope is wet at 80\,\% of Lee County's buildings, and so erases most of the contrast between flooded and dry neighbourhoods that the claims respond to. One storm cannot establish whether a lower category fits better in general, but where high-water marks exist they offer a cheap check of the choice.
 
-\paragraph{Report several units, and use rates.} The coarse design (counts and payouts on a 0.1$^\circ$ grid) reached the opposite conclusion to the census-unit analysis, and roughly doubled the apparent share of losses outside the surge zone. Neither scale is the ``true'' one, but a validation reported at a single coarse unit with unnormalized outcomes can mislead about both the size and the shape of a hazard layer's skill. The NFIP data already permit census units, so including them costs little.
+\subsection{Report several units, and use rates}
+The coarse design (counts and payouts on a 0.1$^\circ$ grid) reached the opposite conclusion to the census-unit analysis, and roughly doubled the apparent share of losses outside the surge zone. Neither scale is the ``true'' one, but a validation reported at a single coarse unit with unnormalized outcomes can mislead about both the size and the shape of a hazard layer's skill. The NFIP data already permit census units, so including them costs little.
 
-\paragraph{Selection.} Normalizing by policies in force corrects for how many buildings are insured, not for which ones; this is the bias behind the retraction discussed in Sect.~1. Inside the SFHA, federally backed mortgages require flood insurance, so policyholders there approximate the set of mortgaged buildings. Outside it, take-up is voluntary and low, and the surge--claim relationship is weak. Our results therefore describe insured losses. Conclusions about all buildings would need a comparison with all damage, for example FEMA Individual Assistance inspections.
+\subsection{Selection}
+Normalizing by policies in force corrects for how many buildings are insured, not for which ones; this is the bias behind the retraction discussed in Sect.~1. Inside the SFHA, federally backed mortgages require flood insurance, so policyholders there approximate the set of mortgaged buildings. Outside it, take-up is voluntary and low, and the surge--claim relationship is weak. Our results therefore describe insured losses. Conclusions about all buildings would need a comparison with all damage, for example FEMA Individual Assistance inspections.
 
-\paragraph{Limitations.} The results are for areal units, not buildings, and come from one county and one storm; the category result in particular needs replication on other events with dense high-water-mark surveys. The high-water marks are coastal, so the observed-depth analysis covers 23\,\% of buildings (51\,\% with a 5\,km radius). Inverse-distance interpolation ignores barriers such as causeways and seawalls, and marks survive least where destruction was greatest, which may understate peak water. Take-up is only approximate, and about a quarter of claims lack a property value and drop out of the damage-ratio analysis. Finally, the claims' own water-depth fields were not used, because their units are ambiguous in FEMA's data dictionary.
+\subsection{Limitations}
+The results are for areal units, not buildings, and come from one county and one storm; the category result in particular needs replication on other events with dense high-water-mark surveys. The high-water marks are coastal, so the observed-depth analysis covers 23\,\% of buildings (51\,\% with a 5\,km radius). Inverse-distance interpolation ignores barriers such as causeways and seawalls, and marks survive least where destruction was greatest, which may understate peak water. Take-up is only approximate, and about a quarter of claims lack a property value and drop out of the damage-ratio analysis. Finally, the claims' own water-depth fields were not used, because their units are ambiguous in FEMA's data dictionary.
 
 \conclusions
 
@@ -234,7 +252,7 @@ The analysis runs on SurgeExposure \citep{SurgeExposure}, an open Python pipelin
 
 \authorcontribution{BD conceived the study, wrote the software, carried out the analysis and wrote the manuscript.}
 
-\competinginterests{The author declares that he has no conflict of interest.}
+\competinginterests{The author has declared that there are no competing interests.}
 
 % TODO (author): check this statement against what you actually did and edit it so it is accurate.
 \begin{acknowledgements}

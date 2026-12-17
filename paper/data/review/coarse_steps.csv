@@ -1,0 +1,13 @@
+unit,outcome,n,blocks,pearson,pearson_ci95_lo,pearson_ci95_hi,spearman,spearman_ci95_lo,spearman_ci95_hi
+block_group,claim rate (claims / policies),457,33,0.6448,0.5236,0.7664,0.7843,0.7261,0.8319
+block_group,raw claim count,457,33,0.6591,0.5876,0.7784,0.8572,0.8082,0.8798
+block_group,mean damage ratio,209,25,0.4295,0.2315,0.5529,0.4330,0.2233,0.5795
+block_group,mean payout (USD),209,25,0.4956,0.2821,0.6263,0.5278,0.2933,0.6992
+tract,claim rate (claims / policies),200,28,0.6852,0.5377,0.8235,0.8029,0.7280,0.8509
+tract,raw claim count,200,28,0.6360,0.5555,0.8279,0.8726,0.8082,0.8979
+tract,mean damage ratio,105,22,0.4567,0.2101,0.6192,0.4459,0.2206,0.6389
+tract,mean payout (USD),105,22,0.5423,0.2687,0.6779,0.5446,0.3114,0.7588
+grid,claim rate (claims / policies),34,11,0.7115,0.5095,0.8997,0.8263,0.6433,0.9092
+grid,raw claim count,34,11,0.2350,-0.0602,0.7470,0.6150,0.2224,0.9056
+grid,mean damage ratio,26,9,0.1191,-0.3341,0.5632,0.1556,-0.2161,0.6080
+grid,mean payout (USD),26,9,0.3744,-0.3311,0.7664,0.3087,-0.2856,0.7526

@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     # https://stac.overturemaps.org/catalog.json (see data/overture.py) so
     # this never goes stale.
     overture_stac_catalog: str = "https://stac.overturemaps.org/catalog.json"
+    # Set SURGE_EXPOSURE_OVERTURE_RELEASE (e.g. "2026-09-17.0") to pin one
+    # release so a rerun of the paper uses the same buildings. Empty = latest.
+    overture_release: str = ""
     overture_buildings_s3: str = (
         "s3://overturemaps-us-west-2/release/{release}/theme=buildings/type=building/*"
     )
