@@ -324,7 +324,7 @@ def categories() -> None:
     obs = points["height_above_gnd"] * FT_TO_M
     top = 6.6
     ax1.plot([0, top], [0, top], color=MUTED, lw=0.7, zorder=1)
-    ax1.text(top * 0.99, top * 0.93, "1:1", color=MUTED, fontsize=6.3, ha="right")
+    ax1.text(top * 0.89, top * 0.93, "1:1", color=MUTED, fontsize=6.3, ha="right")
     for cat, color in ((4, EMBER), (1, SEA)):
         ax1.scatter(obs, points[f"mom_cat{cat}_ft"] * FT_TO_M, s=8, color=color, alpha=0.6,
                     lw=0, zorder=2)
@@ -375,9 +375,11 @@ def categories() -> None:
     ax3.set_xticks(cats, [f"Cat. {c}" for c in cats])
     ax3.text(4, 0.93, "Ian's\ncategory", ha="center", va="top", fontsize=6, color=EMBER,
              linespacing=1.1)
-    ax3.set_ylim(-0.15, 0.95)
+    ax3.set_ylim(-0.3, 0.95)
+    ax3.set_yticks(np.arange(0, 0.81, 0.2))
     ax3.set_ylabel("Pearson r with MOM depth")
-    ax3.legend(loc="lower left", handletextpad=0.2, borderaxespad=0.1)
+    ax3.legend(loc="lower left", ncol=2, handletextpad=0.1, columnspacing=0.8,
+               borderaxespad=0.1)
     _panel(ax3, "c", "Block-group outcomes")
     _style(ax3)
     _save(fig, "figure3_categories")
