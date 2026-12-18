@@ -58,7 +58,7 @@ OpenFEMA NFIP redacted claims \citep{FEMAOpen} were filtered to Lee County and t
 OpenFEMA NFIP redacted policies \citep{FEMAOpen} in force on 28~September 2022 give 134\,046 policies, 99.96\,\% with a usable block-group code. Each policy was classed as inside or outside the Special Flood Hazard Area (SFHA), defined as rated flood zones beginning with A or V.
 
 \subsection{High-water marks}
-USGS Short-Term Network event 325 \citep{USGSSTN} contains 257 high-water marks in Lee County. Of these, 244 are coastal and of fair quality or better (vertical uncertainty 0.06\,m or less), and 239 of those report a height above ground. Each mark has a surveyed water-surface elevation in NAVD88; 96\,\% are seed lines.
+USGS Short-Term Network event 325 \citep{USGSSTN} contains 257 high-water marks in Lee County. Of these, 244 are coastal and of fair quality or better (vertical uncertainty 0.06\,m or less), and 239 of those report a height above ground. Each mark has a surveyed water-surface elevation in NAVD88; 96\,\% are seed lines (Fig.~\ref{fig:hwmarea}).
 
 \subsection{Ground elevation}
 We use the USGS 3D Elevation Program 1/3-arc-second (about 10\,m) digital elevation model (DEM), referenced to NAVD88 \citep{USGS3DEP}.
@@ -67,6 +67,12 @@ We use the USGS 3D Elevation Program 1/3-arc-second (about 10\,m) digital elevat
 \includegraphics[width=\textwidth]{figures/figure1_study_area.png}
 \caption{Lee County, Florida, by 2020 census block group. (a) Mean Category~1 SLOSH MOM depth over each block group's buildings. (b) Hurricane Ian NFIP claim rate (claims per policy in force at landfall), with the 239 USGS high-water marks used in Sects.~\ref{sec:categories} and \ref{sec:observed}. Circles are placed at block-group centroids and scaled by the number of policies; grey dots mark block groups below the inclusion thresholds (Sect.~\ref{sec:methods}).}
 \label{fig:area}
+\end{figure*}
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/figure6_hwm_by_area.png}
+\caption{USGS high-water marks by area of Lee County, measured two ways: water level above mean higher high water (MHHW; NAVD88 elevation minus 0.08\,m, the offset at NOAA station 8725520, Fort Myers) and depth above the ground at each mark. Shaded bands give the maximum inundation ranges reported for Hurricane Ian by \citet{Bucci2023}, which are referenced to MHHW; the right-hand column gives the share of marks above MHHW that fall inside each band. The Sanibel range is for the eastern part of the island. Area boundaries are approximate.}
+\label{fig:hwmarea}
 \end{figure*}
 
 \section{Methods}
@@ -252,13 +258,8 @@ The coarse design (counts and payouts on a 0.1$^\circ$ grid) reached the opposit
 Normalizing by policies in force corrects for how many buildings are insured, not for which ones; this is the bias behind the retraction discussed in Sect.~1. Inside the SFHA, federally backed mortgages require flood insurance, so policyholders there approximate the set of mortgaged buildings. Outside it, take-up is voluntary and low, and the surge--claim relationship is weak. Our results therefore describe insured losses. Conclusions about all buildings would need a comparison with all damage, for example FEMA Individual Assistance inspections.
 
 \subsection{Limitations}
-The results are for areal units, not buildings, and come from one county and one storm; the category result in particular needs replication on other events with dense high-water-mark surveys. The high-water marks are coastal, so the observed-depth analysis covers 23\,\% of buildings (51\,\% with a 5\,km radius). Inverse-distance interpolation ignores barriers such as causeways and seawalls, and marks survive least where destruction was greatest, which may understate peak water (Fig.~\ref{fig:hwmarea}). Take-up is only approximate, and about a quarter of claims lack a property value and drop out of the damage-ratio analysis. Finally, the claims' own water-depth fields were not used, because their units are ambiguous in FEMA's data dictionary.
+The results are for areal units, not buildings, and come from one county and one storm; the category result in particular needs replication on other events with dense high-water-mark surveys. The high-water marks are coastal, so the observed-depth analysis covers 23\,\% of buildings (51\,\% with a 5\,km radius). Inverse-distance interpolation ignores barriers such as causeways and seawalls, and marks survive least where destruction was greatest, which may understate peak water. Take-up is only approximate, and about a quarter of claims lack a property value and drop out of the damage-ratio analysis. Finally, the claims' own water-depth fields were not used, because their units are ambiguous in FEMA's data dictionary.
 
-\begin{figure*}[t]
-\includegraphics[width=\textwidth]{figures/figure6_hwm_by_area.png}
-\caption{USGS high-water marks (height above ground) by area of Lee County, with the median of the marks and the median Category~1 MOM depth at the marks. Shaded bands give the maximum inundation ranges reported for Hurricane Ian by \citet{Bucci2023}; the Sanibel range is for the eastern part of the island. Area boundaries are approximate.}
-\label{fig:hwmarea}
-\end{figure*}
 
 \conclusions
 

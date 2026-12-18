@@ -9,7 +9,7 @@ Builds every figure from the committed analysis outputs (no network access):
   figure3_categories     MOM categories vs high-water marks, and block-group correlations
   figure4_dose_response  pooled claim rate by depth class, and the binomial model
   figure5_flood_zone     Pearson and Spearman by flood zone and take-up, all three units
-  figure6_hwm_by_area    high-water marks and Category 1 MOM by area, against NHC's
+  figure6_hwm_by_area    high-water marks (above MHHW and above ground) by area, against NHC's
                          reported inundation ranges for Ian
   figure7_error_maps     where Category 1 MOM and interpolated water miss the marks
   figure8_robustness     inclusion thresholds and normalised vs raw outcomes
@@ -519,13 +519,18 @@ AREAS = {  # same boxes as review_robustness.py
     "Cape Coral": (-82.04, 26.53, -81.90, 26.74),
     "Fort Myers, Caloosahatchee": (-81.90, 26.55, -81.70, 26.74),
 }
-NHC_FT = {  # maximum inundation above ground in NHC's Tropical Cyclone Report (Bucci et al., 2023)
+NHC_FT = {  # maximum inundation in NHC's Tropical Cyclone Report (Bucci et al., 2023)
     "Fort Myers Beach, Estero Is.": (10, 15),
     "Sanibel and Captiva": (9, 13),  # eastern Sanibel
     "Pine Island": (6, 9),
     "Cape Coral": (6, 9),
     "Fort Myers, Caloosahatchee": (5, 8),
 }
+# NHC reports inundation at the immediate coastline as water level above mean higher high
+# water (MHHW), not depth above the ground at a mark. MHHW is 0.083 m (0.27 ft) above NAVD88
+# at NOAA station 8725520, Fort Myers (datums 1983-2001 epoch); the open-coast offset may
+# differ by a few tenths of a foot.
+MHHW_NAVD88_FT = 0.27
 
 
 def _area(lon, lat):
@@ -538,36 +543,56 @@ def _area(lon, lat):
 def hwm_by_area() -> None:
     h = pd.read_csv(DATA / "categories" / "hwm_points.csv")
     h["area"] = [_area(x, y) for x, y in zip(h["longitude_dd"], h["latitude_dd"])]
+    h["above_mhhw_m"] = (h["elev_ft"] - MHHW_NAVD88_FT) * FT_TO_M
+    h["above_gnd_m"] = h["height_above_gnd"] * FT_TO_M
     order = list(AREAS) + ["Elsewhere in Lee County"]
-    order.sort(key=lambda a: -h.loc[h["area"] == a, "height_above_gnd"].median())
-    fig, ax = plt.subplots(figsize=(WIDTH, 2.9))
+    order.sort(key=lambda a: -h.loc[h["area"] == a, "above_mhhw_m"].median())
+    fig, ax = plt.subplots(figsize=(WIDTH, 3.4))
     rng = np.random.default_rng(SEED)
+    xmax = 4.85
     for k, a in enumerate(order):
         g = h[h["area"] == a]
+        inside = ""
         if a in NHC_FT:
             lo, hi = (v * FT_TO_M for v in NHC_FT[a])
             ax.add_patch(Rectangle((lo, k - 0.36), hi - lo, 0.72, color="#e9edf1", lw=0, zorder=0))
+            share = ((g["above_mhhw_m"] >= lo) & (g["above_mhhw_m"] <= hi)).mean()
+            inside = f"{share:.0%}"
         y = k + rng.uniform(-0.2, 0.2, len(g))
-        ax.scatter(g["height_above_gnd"] * FT_TO_M, y, s=8, color=SEA, alpha=0.65, lw=0, zorder=2)
-        for col, color in (("height_above_gnd", SEA), ("mom_cat1_ft", EMBER)):
-            ax.vlines(np.median(g[col]) * FT_TO_M, k - 0.34, k + 0.34, color=color, lw=2.2, zorder=4)
-        ax.text(4.95, k, f"{len(g)}", va="center", fontsize=6, color=MUTED)
-    ax.text(4.95, -0.85, "n", va="center", fontsize=6, color=MUTED, style="italic")
+        ax.scatter(g["above_gnd_m"], y, s=7, facecolor="none", edgecolor=MUTED, lw=0.5,
+                   alpha=0.55, zorder=1)
+        ax.scatter(g["above_mhhw_m"], y, s=8, color=SEA, alpha=0.7, lw=0, zorder=2)
+        ax.vlines(g["above_mhhw_m"].median(), k - 0.34, k + 0.34, color=SEA, lw=2.2, zorder=4)
+        ax.vlines(g["above_gnd_m"].median(), k - 0.34, k + 0.34, color=MUTED, lw=1.4,
+                  ls=(0, (2, 1.2)), zorder=3)
+        ax.text(xmax + 0.12, k, f"{len(g)}", va="center", ha="right", fontsize=6, color=MUTED)
+        ax.text(xmax + 0.62, k, inside or "\u2013", va="center", ha="right", fontsize=6,
+                color=INK if inside else MUTED)
+    ax.text(xmax + 0.12, -0.85, "n", va="center", ha="right", fontsize=6, color=MUTED,
+            style="italic")
+    ax.text(xmax + 0.62, -0.85, "in NHC\nrange", va="center", ha="right", fontsize=5.5,
+            color=MUTED, style="italic", linespacing=0.9)
     ax.set_yticks(range(len(order)), order)
-    ax.set_ylim(len(order) - 0.45, -1.1)
-    ax.set_xlim(-0.1, 4.85)
-    ax.set_xlabel("Height above ground (m)")
+    ax.set_ylim(len(order) - 0.45, -1.15)
+    ax.set_xlim(-0.1, xmax + 0.68)
+    ax.set_xticks(np.arange(0, 5, 1))
+    ax.spines["bottom"].set_bounds(0, 4.5)
+    ax.set_xlabel("Water above reference (m)")
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     ax.legend(handles=[
-        Line2D([], [], marker="o", ls="", color=SEA, alpha=0.7, markersize=3.2, label="USGS high-water mark"),
-        Line2D([], [], ls="-", color=SEA, lw=2.2, label="Median of the marks"),
-        Line2D([], [], ls="-", color=EMBER, lw=2.2, label="Median Category 1 MOM at the marks"),
+        Line2D([], [], marker="o", ls="", color=SEA, alpha=0.8, markersize=3.2,
+               label="Water level above MHHW (NHC's reference)"),
+        Line2D([], [], marker="o", ls="", markerfacecolor="none", markeredgecolor=MUTED,
+               markersize=3.2, label="Depth above ground at the mark"),
+        Line2D([], [], ls="-", color=SEA, lw=2.2, label="Median, above MHHW"),
+        Line2D([], [], ls=(0, (2, 1.2)), color=MUTED, lw=1.4, label="Median, above ground"),
         Rectangle((0, 0), 1, 1, color="#e9edf1", label="NHC maximum inundation range")],
-        loc="lower right", bbox_to_anchor=(0.97, 0.0), handlelength=1.4)
-    _panel(ax, "", "High-water marks by area, against the maximum inundation NHC reported for Ian",
-           "Area boxes are approximate; NHC's Sanibel range is for the island's eastern part "
-           "(Bucci et al., 2023)")
+        loc="upper center", bbox_to_anchor=(0.45, -0.2), ncol=3, handlelength=1.4, fontsize=6,
+        columnspacing=1.2)
+    _panel(ax, "", "USGS high-water marks against the maximum inundation NHC reported for Ian",
+           "The same marks measured two ways; NHC's ranges use MHHW. "
+           "Area boxes are approximate; NHC's Sanibel range is for the island's eastern part")
     _style(ax, grid="x")
     _save(fig, "figure6_hwm_by_area")
 
